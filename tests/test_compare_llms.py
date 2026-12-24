@@ -4,6 +4,7 @@ No test uses the network: every API call goes through a fake `post` function.
 """
 import csv
 import importlib.util
+import http.client
 import json
 import pathlib
 
@@ -331,3 +332,14 @@ def test_main_full_run_writes_choice_and_resumes(tmp_path, monkeypatch):
     counter2 = []
     assert cl.main(args, post=_fake_post(counter2), sleep=lambda s: None) == 0
     assert counter2 == []
+
+
+@pytest.mark.parametrize("err", [ConnectionResetError(10054, "reset"), http.client.IncompleteRead(b""),
+                                 http.client.RemoteDisconnected("closed"), TimeoutError("slow")])
+def test_post_json_makes_dropped_connections_retryable(monkeypatch, err):
+    """A connection lost while reading the response is not wrapped as URLError; it must be retried like other network errors."""
+    def boom(*a, **k):
+        raise err
+    monkeypatch.setattr(cl.urllib.request, "urlopen", boom)
+    with pytest.raises(cl.RetryableError):
+        cl._post_json("https://example.invalid", {}, {}, 1)

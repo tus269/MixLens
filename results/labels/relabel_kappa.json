@@ -1,0 +1,46 @@
+{
+  "relabel_A1": {
+    "n_sample": 200,
+    "n_labelled": 200,
+    "enough": true,
+    "all": {
+      "n": 200,
+      "kappa": 0.7095207091701308,
+      "agreement": 0.855,
+      "ci95": [
+        0.603589283031157,
+        0.7972818850648467
+      ],
+      "n_boot": 1000
+    },
+    "cmi_low": {
+      "n": 88,
+      "kappa": 0.6910247970155804,
+      "agreement": 0.8181818181818182,
+      "ci95": [
+        0.5441317780640882,
+        0.8154922885393766
+      ],
+      "n_boot": 1000
+    },
+    "cmi_high": {
+      "n": 112,
+      "kappa": 0.6909361069836553,
+      "agreement": 0.8839285714285714,
+      "ci95": [
+        0.5012493802136968,
+        0.8463910474204146
+      ],
+      "n_boot": 1000
+    },
+    "confusion_original_new": {
+      "negative>negative": 30,
+      "negative>neutral": 3,
+      "neutral>negative": 13,
+      "neutral>neutral": 119,
+      "neutral>positive": 6,
+      "positive>neutral": 7,
+      "positive>positive": 22
+    }
+  }
+}

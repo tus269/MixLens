@@ -222,10 +222,16 @@ def cmd_predict(args, post=None, sleep=time.sleep) -> int:
     out = pathlib.Path(args.out or f"results/preds/llm_{args.split}.jsonl")
     out.parent.mkdir(parents=True, exist_ok=True)
     done = {r["id"]: r for r in _read_jsonl(out)}
+    price = lab.cand["price_per_mtok"]
+    usd = lambda r: ((r["input_tokens"] or 0) * price["input"] + (r["output_tokens"] or 0) * price["output"]) / 1e6
+    spent = sum(usd(r) for r in done.values())
     with out.open("a", encoding="utf-8", newline="\n") as f:
         for r in rows:
             if r["id"] in done:
                 continue
+            if args.max_usd is not None and spent >= args.max_usd:
+                print(f"Stop: spent {spent:.2f} USD, cap of {args.max_usd} USD reached; {len(done)}/{len(rows)} samples done")
+                return 3
             rec = lab.single(r["id"], r["text"])
             pred = {"id": r["id"], "model": "llm", "seed": args.seed, "pred": rec["label"], "probs": None,
                     "mc_probs": None, "input_tokens": rec["input_tokens"], "output_tokens": rec["output_tokens"],
@@ -234,6 +240,7 @@ def cmd_predict(args, post=None, sleep=time.sleep) -> int:
             f.write(json.dumps(pred, ensure_ascii=False) + "\n")
             f.flush()
             done[r["id"]] = pred
+            spent += usd(pred)
     n_none = sum(done[r["id"]]["pred"] is None for r in rows)
     msg = f"predict {args.split}: {len(rows)} samples → {out}, {n_none} unparseable outputs"
     if args.split == "dev":   # never print test metrics
@@ -272,6 +279,7 @@ def main(argv: list[str] | None = None, post: Callable | None = None, sleep: Cal
     pp.add_argument("--log", default="knowledge/_meta/log.md")
     pp.add_argument("--access-log", default="results/test_access.log")
     pp.add_argument("--out")
+    pp.add_argument("--max-usd", type=float, help="stop when the total cost of the output file reaches this amount")
     args = ap.parse_args(argv)
     return {"label": cmd_label, "batch-check": cmd_batch_check, "predict": cmd_predict}[args.cmd](args, post=post, sleep=sleep)
 

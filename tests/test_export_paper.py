@@ -500,6 +500,7 @@ def test_matched_and_cmi_audit_exports(tmp_path):
     assert m["GainTwentyPhobert"] == "0.031" and m["GainTwentyCiPhobert"] == "[0.018, 0.044]"
     assert m["CmiRho"] == "0.783" and m["CmiMae"] == "3.7" and m["CmiPrecHigh"] == "73\\%" and m["LidFoneUnseen"] == "0.739" and m["LidNUnseen"] == "213"
     assert m["MixTestMin"] == m["MixTestMax"] == "0.003" and m["MixTestUpper"] == "0.006" and m["MixTestExactUpper"] == "0.006"
+    assert m["StepCombXlmrTen"] == "$-$0.003" and m["StepLenPhobertTwenty"] == "$-$0.001"
     assert m["GainTestTwentyPhobert"] == "0.018" and m["GainTestTwentyCiXlmr"] == "[0.004, 0.033]"
     assert m["CostRatioMaxDev"] == "0.3\\%"
     tab = (out / "tab_matched.tex").read_text(encoding="utf-8")
@@ -524,6 +525,63 @@ def test_sentimix_macros(tmp_path):
     assert m["SmixCi"] == xp._ci_str([-0.0029, 0.00099])
     assert (m["SmixErrLow"], m["SmixErrHigh"]) == (xp.pct(0.3759), xp.pct(0.3695))
     assert (m["SmixAucLow"], m["SmixAucHigh"]) == ("0.657", "0.682")
+
+
+def test_hinglish_routing_exports(tmp_path):
+    r, out = tmp_path / "results", tmp_path / "gen"
+    t = lambda b, d, lo, hi: {"budget": b, "delta_f1": d, "ci95": [lo, hi]}
+    _w(r / "exploratory/sentimix_routing_test.json", {
+        "n": 2981, "verdict": "no useful gain",
+        "main": [t(0.1, -0.0016, -0.0050, 0.0022), t(0.2, -0.0025, -0.0057, 0.0006), t(0.3, -0.0006, -0.0038, 0.0024)],
+        "descriptive": {
+            "rfull_minus_rconf": [t(0.1, -0.0096, -0.0149, -0.0041), t(0.2, -0.0090, -0.0142, -0.0039), t(0.3, -0.0050, -0.0089, -0.0008)],
+            "cmi_le20": {"n": 1530, "f1_small": 0.6872, "f1_llm": 0.6758, "b_minus_a": [t(0.1, -0.0022, -0.0067, 0.0027)]},
+            "cmi_gt20": {"n": 1451, "f1_small": 0.6968, "f1_llm": 0.6969, "b_minus_a": [
+                t(0.1, 0.0005, -0.0048, 0.0060), t(0.2, 0.0000, -0.0044, 0.0044), t(0.3, 0.0013, -0.0030, 0.0059)]},
+            "without_mostly_english": {"n": 2589, "b_minus_a": [t(0.1, -0.0015, -0.0057, 0.0025), t(0.3, 0.0005, -0.0030, 0.0039)]},
+            "f1": {"small": [0.7020, 0.6916, 0.6935], "llm": 0.6889, "A@0.1": 0.7023, "A@0.2": 0.7105, "A@0.3": 0.7136,
+                   "B@0.1": 0.7007, "B@0.2": 0.7079, "B@0.3": 0.7130}}})
+    _w(r / "exploratory/sentimix_routing_dev.json", {"f1_llm": 0.6111, "f1_small": {"13": 0.627, "42": 0.631, "2027": 0.629}, "rconf_minus_small": [t(0.2, 0.0120, 0.0040, 0.0193)]})
+    assert xp.main(["--results", str(r), "--out-dir", str(out)]) == 0
+    m = _macros((out / "numbers.tex").read_text(encoding="utf-8"))
+    assert (m["HinN"], m["HinNHigh"], m["HinShareHigh"]) == (xp.fmt_int(2981), xp.fmt_int(1451), "49\\%")
+    assert (m["HinFoneSmall"], m["HinFoneLlm"], m["HinGainTwenty"]) == ("0.696", "0.689", "0.015")
+    assert (m["HinMixMin"], m["HinMixMax"], m["HinMixUpper"]) == ("$-$0.003", "$-$0.001", "0.002")
+    assert (m["HinHighMax"], m["HinHighUpper"]) == ("0.001", "0.006")
+    assert (m["HinFullMin"], m["HinFullMax"], m["HinFullUpper"]) == ("$-$0.010", "$-$0.005", "$-$0.001")
+    assert (m["SmixFoneP"], m["HinFoneLlmDev"]) == ("0.629", "0.611")
+    assert (m["HinDevGain"], m["HinDevGainCi"], m["HinNoEnUpper"]) == ("0.012", "[0.004, 0.019]", "0.004")
+    tab = (out / "tab_hinglish.tex").read_text(encoding="utf-8")
+    assert "20\\% & 0.711 & 0.708 & $-$0.003 [$-$0.006, 0.001] & 0.000 [$-$0.004, 0.004] \\\\" in tab
+
+
+def test_hinglish_table_placeholder(tmp_path):
+    out = tmp_path / "gen"
+    assert xp.main(["--results", str(tmp_path / "results"), "--out-dir", str(out)]) == 0
+    assert "\\TBD{" in (out / "tab_hinglish.tex").read_text(encoding="utf-8")
+
+
+def test_relabelling_macros(tmp_path):
+    r, out = tmp_path / "results", tmp_path / "gen"
+    _w(r / "labels/relabel_kappa.json", {"relabel_A1": {
+        "all": {"n": 200, "kappa": 0.7095, "agreement": 0.855, "ci95": [0.6036, 0.7973]},
+        "cmi_low": {"kappa": 0.6910}, "cmi_high": {"kappa": 0.6909},
+        "confusion_original_new": {"negative>negative": 30, "neutral>negative": 13, "neutral>positive": 6}}})
+    t = lambda d, hi: {"delta_f1": d, "ci95": [-0.01, hi]}
+    acc = lambda llm, sm, d: {"llm": llm, "small": {"phobert": sm, "xlmr": sm}, "llm_minus_small": {
+        m: {"diff": d, "ci95": [d - 0.06, d + 0.06]} for m in ("phobert", "xlmr")}}
+    _w(r / "exploratory/relabel_sensitivity_A1_dev.json", {
+        "original": {"mixing_given_length": [t(-0.004, 0.0015)], "accuracy": acc(0.76, 0.7867, -0.0267)},
+        "relabelled": {"mixing_given_length": [t(-0.0033, -0.0004), t(0.0006, 0.0049)], "accuracy": acc(0.73, 0.71, 0.02)}})
+    assert xp.main(["--results", str(r), "--out-dir", str(out)]) == 0
+    m = _macros((out / "numbers.tex").read_text(encoding="utf-8"))
+    assert (m["RelabelN"], m["RelabelKappa"], m["RelabelCi"]) == ("200", "0.710", "[0.604, 0.797]")
+    assert (m["RelabelChanged"], m["RelabelNeutralNeg"]) == ("19", "13") and m["RelabelAgree"] == "85.5\\%"
+    assert (m["RelabelKappaLow"], m["RelabelKappaHigh"]) == ("0.691", "0.691")
+    assert (m["RelabelMixMin"], m["RelabelMixMax"], m["RelabelMixUpper"]) == ("$-$0.003", "0.001", "0.005")
+    assert (m["RelabelLlmOld"], m["RelabelLlmNew"], m["RelabelSmallOldXlmr"], m["RelabelSmallNewXlmr"]) == ("0.760", "0.730", "0.787", "0.710")
+    assert (m["RelabelGapOldXlmr"], m["RelabelGapNewXlmr"]) == ("$-$0.027", "0.020")
+    assert m["RelabelGapNewCiPhobert"] == "[$-$0.040, 0.080]"
 
 
 def test_undisclosed_dev_runs_macros(tmp_path):

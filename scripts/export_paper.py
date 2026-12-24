@@ -485,6 +485,10 @@ def collect_exploratory(res: Results) -> list[Entry]:
         add(f"GainTwenty{M}", fmt(_get(g20, "delta_f1")), src_m, f"{m} R-conf at 20% minus small model, dev")
         add(f"GainTwentyCi{M}", _ci_str(_get(g20, "ci95")), src_m, f"{m} its 95% CI")
     mt, src_t = res.load("exploratory/matched_routers_test.json"), "results/exploratory/matched_routers_test.json"
+    for name, m, b, hi, lo in (("StepCombXlmrTen", "xlmr", "0.1", "conf", "rconf"), ("StepLenPhobertTwenty", "phobert", "0.2", "conf_len", "conf")):
+        c = _get(mt, "f1", m, b)
+        add(name, fmt(c[hi] - c[lo]) if c else None, src_t, f"{m} at {b} on test, {hi} minus {lo}")
+        add(name + "Abs", fmt(abs(c[hi] - c[lo])) if c else None, src_t, "same, absolute value")
     ts, tx = _get(mt, "mixing_given_length") or [], _get(mt, "mixing_given_length_exact") or []
     add("MixTestMin", fmt(min(t["delta_f1"] for t in ts)) if ts else None, src_t, "mixing given length on test (post hoc), smallest of 6")
     add("MixTestMax", fmt(max(t["delta_f1"] for t in ts)) if ts else None, src_t, "same, largest of 6")
@@ -547,6 +551,53 @@ def collect_exploratory(res: Results) -> list[Entry]:
     for name, k in (("Low", "cmi_le20"), ("High", "cmi_gt20")):
         add(f"SmixErr{name}", pct(_get(sx, "main", "descriptive", "error_rate", k)), src_x, f"error rate, {k}")
         add(f"SmixAuc{name}", fmt(_get(sx, "main", "descriptive", "auc_pmax", k)), src_x, f"AUC of p_max, {k}")
+    hin, src_h = res.load("exploratory/sentimix_routing_test.json"), "results/exploratory/sentimix_routing_test.json"
+    hd, hf = _get(hin, "descriptive"), _get(hin, "descriptive", "f1")
+    n_all, n_high = _get(hin, "n"), _get(hd, "cmi_gt20", "n")
+    small = _mean(hf["small"]) if hf else None
+    add("HinN", fmt_int(n_all), src_h, "Hinglish test tweets")
+    add("HinNHigh", fmt_int(n_high), src_h, "of them with CMI > 20")
+    add("HinShareHigh", pct(n_high / n_all) if n_high and n_all else None, src_h, "their share")
+    add("HinFoneSmall", fmt(small), src_h, "XLM-R macro-F1, seed mean")
+    add("HinFoneLlm", fmt(_get(hf, "llm")), src_h, "LLM macro-F1")
+    add("HinGainTwenty", fmt(hf["A@0.2"] - small) if hf else None, src_h, "router without mixing at 20% minus XLM-R")
+    for name, rows, what in (("Mix", _get(hin, "main"), "with minus without mixing, all tweets"),
+                             ("High", _get(hd, "cmi_gt20", "b_minus_a"), "same, CMI > 20"),
+                             ("NoEn", _get(hd, "without_mostly_english", "b_minus_a"), "same, without mostly English tweets"),
+                             ("Full", _get(hd, "rfull_minus_rconf"), "R-full minus R-conf as in H2")):
+        add(f"Hin{name}Min", fmt(min(t["delta_f1"] for t in rows)) if rows else None, src_h, f"{what}, smallest of 3 budgets")
+        add(f"Hin{name}Max", fmt(max(t["delta_f1"] for t in rows)) if rows else None, src_h, f"{what}, largest")
+        add(f"Hin{name}Upper", fmt(max(t["ci95"][1] for t in rows)) if rows else None, src_h, f"{what}, largest upper 95% limit")
+    hg, src_g = res.load("exploratory/sentimix_routing_dev.json"), "results/exploratory/sentimix_routing_dev.json"
+    f1d = _get(hg, "f1_small")
+    add("SmixFoneP", fmt(_mean(list(f1d.values()))) if f1d else None, src_g, "XLM-R macro-F1 on Hinglish dev, seed mean")
+    add("HinFoneLlmDev", fmt(_get(hg, "f1_llm")), src_g, "LLM macro-F1 on Hinglish dev")
+    g20 = next((t for t in _get(hg, "rconf_minus_small") or [] if t["budget"] == 0.2), None)
+    add("HinDevGain", fmt(_get(g20, "delta_f1")), src_g, "R-conf minus XLM-R on Hinglish dev, 20% budget")
+    add("HinDevGainCi", _ci_str(_get(g20, "ci95")), src_g, "its 95% CI")
+    rk, src_r = _get(res.load("labels/relabel_kappa.json"), "relabel_A1"), "results/labels/relabel_kappa.json"
+    add("RelabelN", fmt_int(_get(rk, "all", "n")), src_r, "social-media dev comments labelled again by the author")
+    add("RelabelKappa", fmt(_get(rk, "all", "kappa")), src_r, "kappa, first against second pass")
+    add("RelabelCi", _ci_str(_get(rk, "all", "ci95")), src_r, "its 95% CI")
+    agree, conf = _get(rk, "all", "agreement"), _get(rk, "confusion_original_new")
+    add("RelabelAgree", None if agree is None else f"{100 * agree:.1f}\\%", src_r, "raw agreement")
+    add("RelabelChanged", str(sum(n for k, n in conf.items() if len(set(k.split(">"))) > 1)) if conf else None, src_r, "labels that differ")
+    add("RelabelNeutralNeg", str(conf.get("neutral>negative", 0)) if conf else None, src_r, "neutral first, negative second")
+    for name, k in (("Low", "cmi_low"), ("High", "cmi_high")):
+        add(f"RelabelKappa{name}", fmt(_get(rk, k, "kappa")), src_r, f"kappa, {k}")
+    rs, src_q = res.load("exploratory/relabel_sensitivity_A1_dev.json"), "results/exploratory/relabel_sensitivity_A1_dev.json"
+    ts = _get(rs, "relabelled", "mixing_given_length") or []
+    add("RelabelMixMin", fmt(min(t["delta_f1"] for t in ts)) if ts else None, src_q, "mixing given length, second labels, smallest of 6")
+    add("RelabelMixMax", fmt(max(t["delta_f1"] for t in ts)) if ts else None, src_q, "same, largest of 6")
+    add("RelabelMixUpper", fmt(max(t["ci95"][1] for t in ts)) if ts else None, src_q, "same, largest upper 95% limit")
+    for name, k in (("Old", "original"), ("New", "relabelled")):
+        acc = _get(rs, k, "accuracy")
+        add(f"RelabelLlm{name}", fmt(_get(acc, "llm")), src_q, f"LLM accuracy, {k} labels")
+        for m in ("phobert", "xlmr"):
+            gap = _get(acc, "llm_minus_small", m)
+            add(f"RelabelSmall{name}{m.capitalize()}", fmt(_get(acc, "small", m)), src_q, f"{m} accuracy, {k} labels")
+            add(f"RelabelGap{name}{m.capitalize()}", fmt(_get(gap, "diff")), src_q, f"LLM minus {m}, {k} labels")
+            add(f"RelabelGap{name}Ci{m.capitalize()}", _ci_str(_get(gap, "ci95")), src_q, "its 95% CI")
     h2 = res.load("stats/h2.json")
     # Gain that a one-sided test detects with 80% power at the strictest Holm step (alpha = 0.05/6), normal approximation.
     nd = NormalDist()
@@ -977,6 +1028,25 @@ def within_short_table(res: Results) -> str:
     return "\n".join(out + ["\\bottomrule", "\\end{tabular}"]) + "\n"
 
 
+def hinglish_table(res: Results) -> str:
+    """Rule P: routers with and without code-mixing features on the Hinglish test set, exact budgets."""
+    src = "results/exploratory/sentimix_routing_test.json"
+    d = res.load("exploratory/sentimix_routing_test.json")
+    if d is None:
+        return _placeholder("routing on Hinglish", src)
+    out = [f"% GENERATED by scripts/export_paper.py from {src}. Do not edit.",
+           "\\begin{tabular}{@{}lcccc@{}}", "\\toprule",
+           " & \\multicolumn{2}{c}{Macro-F1, all} & \\multicolumn{2}{c}{Effect of mixing [95\\% CI]} \\\\",
+           "\\cmidrule(lr){2-3}\\cmidrule(lr){4-5}",
+           "Budget & without & with & all & CMI $>20$ \\\\", "\\midrule"]
+    f, high = d["descriptive"]["f1"], d["descriptive"]["cmi_gt20"]["b_minus_a"]
+    for t, h in zip(d["main"], high):
+        B = t["budget"]
+        out.append(f"{pct(B)} & {fmt(f[f'A@{B}'])} & {fmt(f[f'B@{B}'])} & " +
+                   " & ".join(f"{fmt(x['delta_f1'])} {_ci_str(x['ci95'])}" for x in (t, h)) + " \\\\")
+    return "\n".join(out + ["\\bottomrule", "\\end{tabular}"]) + "\n"
+
+
 def domain_table(res: Results) -> str:
     dr, bl = res.load("exploratory/domain_router_dev.json"), res.load("exploratory/better_llm_dev.json")
     if dr is None or bl is None:
@@ -1056,7 +1126,8 @@ def main(argv: list[str] | None = None) -> int:
               "tab_domain.tex": domain_table(res), "tab_prompt.tex": prompt_table(res),
              "tab_main.tex": main_table(res), "tab_exact.tex": exact_table(res), "tab_rescue.tex": rescue_table(res),
              "tab_rescue_short.tex": rescue_table(res, (0.2,)), "tab_rescue_test.tex": rescue_table(res, split="test"), "tab_routing_short.tex": routing_table(res, TABLE_BUDGETS[:3], sent=True),
-             "tab_gap_short.tex": gap_table(res, ("social", "education")), "tab_within_short.tex": within_short_table(res)}
+             "tab_gap_short.tex": gap_table(res, ("social", "education")), "tab_within_short.tex": within_short_table(res),
+             "tab_hinglish.tex": hinglish_table(res)}
     files = {k: v if k == "numbers.tex" else bold_header(v) for k, v in files.items()}
     for name, text in files.items():
         (args.out_dir / name).write_text(text, encoding="utf-8", newline="\n")

@@ -1,0 +1,26 @@
+You label the sentiment of tweets that mix Hindi and English. The Hindi is written in Latin letters, with informal and variable spelling. User names are replaced by @user and links are removed.
+
+Give each tweet exactly one label for the overall sentiment that its writer expresses:
+- positive: the writer expresses a positive feeling or attitude, such as happiness, praise, support, thanks or good wishes.
+- negative: the writer expresses a negative feeling or attitude, such as anger, sadness, criticism, complaint or insult.
+- neutral: the tweet expresses no clear sentiment, or positive and negative are balanced.
+
+Examples:
+@user @user @user @user Aapka message bad mein padha .. Now it is not missing -> positive
+Nariender modi ji ki Jeet hui ha 350 M P ki nhi Jo modi ka nam say vote magta ha sudhar jao 5sal ka time ha kuch k … -> neutral
+@user Ration card wale ko @user ne 4 ghante me party se latiya kar nikal diya phir bhi bhakt aaj bhi nanng … -> negative
+@user @user @user @user @user ha bhai shi keh rha h sbko moka bhi milna chayie -> neutral
+Really i love my old Twitter friends ... -> positive
+@user Andhi ho gaye ho Underrated Bar Dancer she is khusra ... -> negative
+RT @user Awesome video of my project using @user to enhance retro game consoles . Lets you do things like stream games throug … -> positive
+@user Chavhaji musalman such to kehtahai gaiy ke naam pe musalman ko hatya kiyajaaraa haina hindu vo ko k … -> neutral
+@user lol . Why are you fighting me bro . Talk to Darululoom deoband . Hadd hai . Mujh pe gussa nikaal rahe ho . J … -> negative
+Benaam sa ye dard thehar kyun nahi jaata Jo beet gaya hai woh guzar kyun nahi jaata Find of the day - Nida Fazli -> positive
+@user @user pata nhi tori k nhi i was just finding a bahana -> neutral
+@user love u sir 🥰🥰 this is the right way to Shame this anti-national scum @user and wagale u r ask … -> negative
+Chotay chor hi kal ko daku bantay hin . # ZartajGul should be reprimanded s that yeh kal ko nawaz zardari na banay .… -> positive
+@user SanjayAzadSln Congreess ne Bulaya tha kya 2001 me Kargil ke shahido Ko .. ulta congreessi mc saale k … -> negative
+RT @user Non-stop hoga entertainment par kaun dega performance sabse best ? Watch out for # SRGMPLilChamps Sat-Sun 9 PM . @user … -> neutral
+
+The next message is one tweet. Answer with one line of JSON only, without explanation:
+{"label": "positive"} or {"label": "negative"} or {"label": "neutral"}

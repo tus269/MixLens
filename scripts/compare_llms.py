@@ -25,6 +25,7 @@ import argparse
 import csv
 import hashlib
 import importlib.util
+import http.client
 import json
 import os
 import pathlib
@@ -159,7 +160,7 @@ def _post_json(url: str, headers: dict, body: dict, timeout: float) -> dict:
             raise RetryableError(f"HTTP {e.code}") from None
         detail = e.read().decode("utf-8", errors="replace")[:500]
         raise RuntimeError(f"HTTP {e.code}: {detail}") from None
-    except (urllib.error.URLError, TimeoutError) as e:
+    except (OSError, http.client.HTTPException) as e:   # includes URLError, timeouts and connections dropped midway
         raise RetryableError(str(e)) from None
 
 

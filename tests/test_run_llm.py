@@ -204,6 +204,20 @@ def test_predict_unparseable_is_none(tmp_path, monkeypatch):
     assert all(r["pred"] is None for r in rows)
 
 
+def test_predict_stops_at_the_cost_cap_and_can_resume(tmp_path, monkeypatch, capsys):
+    monkeypatch.setenv("OPENROUTER_API_KEY", "k")
+    d, log = _data(tmp_path)
+
+    def post(url, headers, body, timeout):
+        return {"choices": [{"message": {"content": '{"label": "positive"}'}}],
+                "usage": {"prompt_tokens": 1_000_000, "completion_tokens": 0}}      # 0.256 USD per call
+    args = _pargs(tmp_path, d, log, "dev")
+    assert rl.main(args + ["--max-usd", "0.5"], post=post, sleep=lambda s: None) == 3
+    assert len((tmp_path / "llm_dev.jsonl").read_text(encoding="utf-8").splitlines()) == 2
+    assert "0.5" in capsys.readouterr().out
+    assert rl.main(args + ["--max-usd", "3"], post=post, sleep=lambda s: None) == 0
+
+
 def test_predict_domain_filter_dev_only(tmp_path, monkeypatch):
     monkeypatch.setenv("OPENROUTER_API_KEY", "k")
     d, log = _data(tmp_path)

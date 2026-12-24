@@ -2,7 +2,9 @@
 
 MixLens studies when to send a Vietnamese comment from a small sentiment classifier (PhoBERT or XLM-R) to a large language model (Qwen3.6-27B). It asks whether the amount of Vietnamese–English code-mixing in a comment helps a router beyond the small model's own confidence.
 
-**Main result.** In a pre-registered test on 1,200 comments, we detected no gain from adding code-mixing features to confidence: none of the six differences in macro-F1 was positive, and the upper 95% confidence limits, conditional on the trained models, were at most 0.003. When only the mixing features differ, a post-hoc comparison on the same test set leaves room for a gain of up to about 0.006. Repeating it with a language identifier that saw no development or test comment does not change this.
+**Main result.** In a pre-registered test on 1,200 comments, we detected no gain from adding code-mixing features to confidence: none of the six differences in macro-F1 was positive, and the upper 95% confidence limits, conditional on the trained models, were at most 0.003. When only the mixing features differ, a post-hoc comparison on the same test set shows no detectable gain either, but leaves room for one of up to about 0.006. Repeating it with a language identifier that saw no development or test comment does not change this.
+
+**Follow-up on Hinglish.** A similar post-hoc comparison on 2,981 SentiMix test tweets, about half of them heavily mixed, found no useful gain (upper limits of at most 0.002) by a rule fixed before the LLM was called. In that corpus, mixed tweets are not harder for the small model.
 
 ## Contents
 
@@ -12,12 +14,13 @@ MixLens studies when to send a Vietnamese comment from a small sentiment classif
 | `src/mixlens/` | Data pipeline, routers, metrics and cost model |
 | `scripts/` | Command-line steps: data preparation, training, LLM calls, routing, statistics |
 | `scripts/exploratory/` | Exploratory analyses |
-| `configs/` | Data sources, splits, prices and LLM prompts (the prompts are in Vietnamese, as used in the experiments) |
+| `configs/` | Data sources, splits, prices and LLM prompts (as used in the experiments: in Vietnamese, and in English for Hinglish) |
 | `annotation/` | Annotation guidelines and human labels, by comment ID and without text |
 | `data/` | Manifest and split assignment, without text |
 | `results/` | Metrics, statistics and figures |
 | `docs/preregistered-plan.md` | English translation of the registered plan (hypotheses, tests, decision rules) |
-| `docs/sentimix-rule.md` | English translation of the rule for the SentiMix check, fixed before training |
+| `docs/sentimix-rule.md` | English translation of the rule for the SentiMix error-detection check, fixed before training |
+| `docs/sentimix-routing-rule.md` | English translation of the rule for the Hinglish routing follow-up, fixed before the LLM was called |
 | `paper/mixlens-extended.pdf` | Extended version of the paper, with all deviations and exploratory runs |
 | `notebooks/` | Kaggle notebooks for GPU training |
 | `knowledge/_meta/log.md` | Research log: deviations from the plan and the hash of the locked test set, which the scripts read |
@@ -52,7 +55,7 @@ The character n-gram model that `mixlid` uses for unknown words is not included.
 
 ## Data
 
-The comments come from UIT-VSFC, UIT-ViSFD, UIT-ViHSD and VietMix. Their texts are not included, because the licences do not allow redistribution. Obtain each dataset from its authors, place it in `data/raw/` as described in `configs/sources.yaml`, and run `scripts/prepare_data.py`. One exploratory check also uses SentiMix (SemEval-2020 Task 9, CC BY 4.0).
+The comments come from UIT-VSFC, UIT-ViSFD, UIT-ViHSD and VietMix. Their texts are not included, because the licences do not allow redistribution. Obtain each dataset from its authors, place it in `data/raw/` as described in `configs/sources.yaml`, and run `scripts/prepare_data.py`. Two exploratory experiments also use SentiMix (SemEval-2020 Task 9, CC BY 4.0); `configs/llm_prompt_hinglish.txt` quotes 15 of its training tweets.
 
 LLM calls need an OpenRouter key in the environment variable `OPENROUTER_API_KEY`.
 
