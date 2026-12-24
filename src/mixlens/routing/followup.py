@@ -727,3 +727,123 @@ def interaction_report(d: E.SplitData, domains: Mapping[str, str], rconf: Mappin
     adds = any(t["delta_f1"] > 0 and t["p_holm"] < ALPHA for t in ts)
     return {"status": STATUS, "split": "dev", "n": n, "n_boot": n_boot, "seed": seed, "rconf": dict(rconf), **out,
             "verdict": "mixing adds when it can change the weight of confidence, on dev" if adds else "no gain found on dev"}
+
+
+# ---------------- S (log 2026-12-24): a stronger LLM ----------------
+
+MAX_UNPARSEABLE = 0.01
+
+
+def stronger_llm_report(d: E.SplitData, llm_new: Sequence, domains: Mapping[str, str], rconf: Mapping[str, str], n_boot: int = 1000,
+                        seed: int = RD.SEED, label: str | None = None) -> dict:
+    """Condition (the new LLM beats both small models at CMI > 20), then I1 with the new LLM. `label=None`: registered rule."""
+    d = dataclasses.replace(d, llm=list(llm_new))
+    rd = RD.build(d.ids, d.gold, d.small, d.llm, d.mix)
+    pos = {RD.key_name(k): int(v.sum()) for k, v in rd.label_b.items()}
+    label = label or RD.choose_label(pos)
+    ix = lambda preds: np.asarray([LABELS.index(p.pred) if p.pred in LABELS else -1 for p in preds])
+    g, llm, n = RD.gold_index(d.gold), ix(d.llm), len(d.ids)
+    dom = np.asarray([domains[i] for i in d.ids])
+    high = rd.mix[:, RD.MIX_FEATURES.index("cmi")] > HIGH_CMI
+    groups = {"all": np.ones(n, bool), "cmi_le20": ~high, "cmi_gt20": high, **{a: dom == a for a in sorted(set(dom))},
+              **{f"{a}_{c}": (dom == a) & m for a in sorted(set(dom)) for c, m in (("cmi_le20", ~high), ("cmi_gt20", high))}}
+    groups = {k: m for k, m in groups.items() if m.any()}
+    draws = np.random.default_rng(seed).integers(0, n, (n_boot, n))
+    bad = float(np.mean(llm < 0))
+
+    def compare(px, py) -> dict:
+        f = lambda i: float(np.mean([f1_idx(g[i], a[i]) - f1_idx(g[i], b[i]) for a, b in zip(px, py)]))
+        boots = np.asarray([f(i) for i in draws])
+        return {"delta_f1": f(np.arange(n)), "ci95": _ci(boots), "p_one_sided": float((1 + np.sum(boots <= 0)) / (n_boot + 1))}
+
+    contrasts = {"main": ("conf_len_mix", "conf_len"), "interact_minus_conf_len": ("interact", "conf_len"),
+                 "rfull_minus_rconf": ("conf_len_mix", "rconf"), "rconf_minus_small": ("rconf", "small")}
+    cond, gaps, switches, f1s = {}, {}, {}, {}
+    out: dict = {c: [] for c in contrasts}
+    for model in sorted({k[0] for k in rd.keys}):
+        keys, rc = [k for k in rd.keys if k[0] == model], rconf[model]
+        smalls = [ix(d.small[k]) for k in keys]
+        diff = (llm == g).astype(float) - np.mean([p == g for p in smalls], axis=0)
+        gaps[model] = {}
+        for q, m in groups.items():
+            v = diff[m]
+            b = v[np.random.default_rng(seed).integers(0, len(v), (n_boot, len(v)))].mean(1)
+            gaps[model][q] = {"n": int(m.sum()), "diff": float(v.mean()), "ci95": _ci(b)}
+        cond[model] = gaps[model].get("cmi_gt20")
+        mk = {"rconf": lambda: R.make(rc), "conf_len": lambda: RFullAblated(rc, drop=MATCHED["conf_len"]), "conf_len_mix": lambda: RFullAblated(rc),
+              "interact": lambda: RFullInteract(rc)}
+        per, sw = defaultdict(list), defaultdict(list)
+        for key, small in zip(keys, smalls):
+            X, y = E.make_batch(d, key, None), rd.label(label, key)
+            for name, f in mk.items():
+                s = R.crossfit(f, X, y, rd.folds)[0]
+                for B in BUDGETS:
+                    send = M.rank_send(s, d.ids, B)
+                    per[name, B].append(np.where(send, llm, small))
+                    sw[name, B].append((int((send & (llm == g) & (small != g)).sum()), int((send & (llm != g) & (small == g)).sum())))
+        for B in BUDGETS:
+            per["small", B] = smalls
+        mean = lambda ps: float(np.mean([f1_idx(g, p) for p in ps]))
+        f1s[model] = {str(B): {nm: mean(per[nm, B]) for nm in (*mk, "small")} for B in BUDGETS}
+        switches[model] = {str(B): {nm: dict(zip(("rescue", "harm"), map(float, np.mean(sw[nm, B], axis=0)))) for nm in mk} for B in BUDGETS}
+        for c, (a, b) in contrasts.items():
+            for B in BUDGETS:
+                t = compare(per[a, B], per[b, B])
+                if c != "main":
+                    t.pop("p_one_sided")
+                out[c].append({"model": model, "budget": B} | t)
+    for t, p in zip(out["main"], holm([t["p_one_sided"] for t in out["main"]])):
+        t["p_holm"] = p
+    met = bad < MAX_UNPARSEABLE and all(c is not None and c["ci95"][0] > 0 for c in cond.values())
+    helps = any(t["delta_f1"] > 0 and t["p_holm"] < ALPHA for t in out["main"])
+    return {"status": STATUS, "split": "dev", "n": n, "n_boot": n_boot, "seed": seed, "rconf": dict(rconf), "router_label": label, "positives_b": pos,
+            "unparseable": bad, "condition": {"met": met, "n_high": int(high.sum()), "high_cmi": cond},
+            "llm": {"f1": f1_idx(g, llm), "accuracy": {q: float(np.mean(llm[m] == g[m])) for q, m in groups.items()}, "minus_small": gaps},
+            "f1": f1s, "switches": switches, **out,
+            "verdict": ("mixing helps on dev" if helps else "no gain found on dev") + ("" if met else "; the LLM is not clearly stronger at CMI > 20")}
+
+
+# ---------------- T (log 2026-12-25): stronger LLM, targets that depend on it ----------------
+
+def llm_target_report(d: E.SplitData, llm_new: Sequence, rconf: Mapping[str, str], n_boot: int = 1000, seed: int = RD.SEED) -> dict:
+    """I1 with two targets: (b) small model wrong and LLM right; (signed) P(LLM right) − P(small model right). Holm over all 12 comparisons."""
+    d = dataclasses.replace(d, llm=list(llm_new))
+    rd = RD.build(d.ids, d.gold, d.small, d.llm, d.mix)
+    ix = lambda preds: np.asarray([LABELS.index(p.pred) if p.pred in LABELS else -1 for p in preds])
+    g, llm, n = RD.gold_index(d.gold), ix(d.llm), len(d.ids)
+    draws = np.random.default_rng(seed).integers(0, n, (n_boot, n))
+
+    def compare(px, py) -> dict:
+        f = lambda i: float(np.mean([f1_idx(g[i], a[i]) - f1_idx(g[i], b[i]) for a, b in zip(px, py)]))
+        boots = np.asarray([f(i) for i in draws])
+        return {"delta_f1": f(np.arange(n)), "ci95": _ci(boots), "p_one_sided": float((1 + np.sum(boots <= 0)) / (n_boot + 1))}
+
+    out: dict = {"f1": {}, "main": [], "interact_minus_conf_len": [], "mix_minus_rconf": []}
+    for model in sorted({k[0] for k in rd.keys}):
+        rc, per = rconf[model], defaultdict(list)
+        mk = {"conf_len": lambda: RFullAblated(rc, drop=MATCHED["conf_len"]), "conf_len_mix": lambda: RFullAblated(rc), "interact": lambda: RFullInteract(rc)}
+        for key in (k for k in rd.keys if k[0] == model):
+            X, small = E.make_batch(d, key, None), ix(d.small[key])
+            fit = lambda f, y: R.crossfit(f, X, y, rd.folds)[0]
+            sc = {"rconf": fit(lambda: R.make(rc), rd.label("a", key))}
+            for nm, f in mk.items():
+                sc[f"b:{nm}"] = fit(f, rd.label("b", key))
+                sc[f"signed:{nm}"] = fit(f, rd.llm_ok.astype(int)) - fit(f, rd.small_ok[key].astype(int))
+            for nm, v in sc.items():
+                for B in BUDGETS:
+                    per[nm, B].append(np.where(M.rank_send(v, d.ids, B), llm, small))
+        out["f1"][model] = {str(B): {nm: float(np.mean([f1_idx(g, p) for p in per[nm, B]])) for nm in sc} for B in BUDGETS}
+        for dst, a, b in (("main", "{t}:conf_len_mix", "{t}:conf_len"), ("interact_minus_conf_len", "{t}:interact", "{t}:conf_len"),
+                          ("mix_minus_rconf", "{t}:conf_len_mix", "rconf")):
+            for t in ("b", "signed"):
+                for B in BUDGETS:
+                    c = compare(per[a.format(t=t), B], per[b.format(t=t), B])
+                    if dst != "main":
+                        c.pop("p_one_sided")
+                    out[dst].append({"target": t, "model": model, "budget": B} | c)
+    for t, p in zip(out["main"], holm([t["p_one_sided"] for t in out["main"]])):
+        t["p_holm"] = p
+    helps = any(t["delta_f1"] > 0 and t["p_holm"] < ALPHA for t in out["main"])
+    return {"status": STATUS, "split": "dev", "n": n, "n_boot": n_boot, "seed": seed, "rconf": dict(rconf),
+            "positives_b": {RD.key_name(k): int(v.sum()) for k, v in rd.label_b.items()}, **out,
+            "verdict": "mixing helps on dev" if helps else "no gain found on dev"}

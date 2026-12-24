@@ -523,3 +523,105 @@ def test_interaction_report_reproduces_the_matched_contrast(world):
 def test_interaction_cli_refuses_test(world):
     m = load_expl("interaction_routers")
     assert m.main([*world["cli"], "--split", "test"]) == 2
+
+
+# ---- S: a stronger LLM ----
+
+def _strong(d, p_right, seed=5):
+    """A fake LLM that is right with probability p_right."""
+    rng = np.random.default_rng(seed)
+    lab = ["negative", "neutral", "positive"]
+    return [Pred(p.id, "llm", 2027, g if rng.random() < p_right else lab[(lab.index(g) + 1) % 3], None) for p, g in zip(d.llm, d.gold)]
+
+
+def test_stronger_llm_condition_needs_both_models_above_zero(world):
+    d = _dev(world)
+    dom = {i: "social" if j % 2 else "education" for j, i in enumerate(d.ids)}
+    good = F.stronger_llm_report(d, _strong(d, 1.0), dom, RCONF, n_boot=40)
+    bad = F.stronger_llm_report(d, _strong(d, 0.0), dom, RCONF, n_boot=40)
+    assert good["condition"]["met"] and not bad["condition"]["met"]
+    assert set(good["condition"]["high_cmi"]) == {"phobert", "xlmr"} and good["condition"]["n_high"] > 0
+    assert good["llm"]["accuracy"]["all"] == 1.0 and bad["llm"]["accuracy"]["all"] == 0.0
+
+
+def test_stronger_llm_unreadable_answers_break_the_condition(world):
+    d = _dev(world)
+    dom = {i: "social" for i in d.ids}
+    llm = _strong(d, 1.0)
+    llm[:5] = [Pred(p.id, "llm", 2027, None, None) for p in llm[:5]]            # 2.5%
+    r = F.stronger_llm_report(d, llm, dom, RCONF, n_boot=20)
+    assert r["unparseable"] == pytest.approx(5 / len(d.ids)) and not r["condition"]["met"]
+
+
+def test_stronger_llm_report_with_the_old_llm_equals_the_matched_contrast(world):
+    d = _dev(world)
+    dom = {i: "social" if j % 2 else "education" for j, i in enumerate(d.ids)}
+    r = F.stronger_llm_report(d, d.llm, dom, RCONF, n_boot=5, label="a")
+    ref = F.matched_report(d, dom, RCONF, (0.2, 2.0), n_boot=5)["mixing_given_length"]
+    assert [t["delta_f1"] for t in r["main"]] == pytest.approx([t["delta_f1"] for t in ref])
+    assert all("p_holm" in t for t in r["main"]) and len(r["main"]) == 6
+    assert len(r["interact_minus_conf_len"]) == len(r["rfull_minus_rconf"]) == 6
+    assert r["router_label"] == "a" and set(r["positives_b"]) == {"phobert_13", "phobert_42", "xlmr_13", "xlmr_42"}
+    assert {"rescue", "harm"} == set(r["switches"]["phobert"]["0.1"]["conf_len"])
+    assert F.stronger_llm_report(d, d.llm, dom, RCONF, n_boot=5)["router_label"] == RD.choose_label(r["positives_b"])
+
+
+def test_stronger_llm_cli_checks_ids_prompts_and_split(world, tmp_path):
+    import hashlib
+    m = load_expl("stronger_llm")
+    d = _dev(world)
+    dom = {i: ("education" if j % 3 == 0 else "social") for j, i in enumerate(d.ids)}
+    asg, edu_p, reg_p = tmp_path / "a.csv", tmp_path / "edu.txt", tmp_path / "reg.txt"
+    asg.write_text("id,domain\n" + "".join(f"{i},{x}\n" for i, x in dom.items()), encoding="utf-8")
+    edu_p.write_text("E", encoding="utf-8"); reg_p.write_text("R", encoding="utf-8")
+    sha = lambda s: hashlib.sha256(s.encode()).hexdigest()
+    row = lambda i, s: {"id": i, "model": "llm", "seed": 2027, "pred": "neutral", "probs": None, "mc_probs": None, "input_tokens": 9,
+                        "output_tokens": 1, "latency_ms": 1.0, "name": "qwen4-max", "served_provider": "Alibaba", "service_tier": None, "prompt_sha256": sha(s)}
+    edu, rest = tmp_path / "edu.jsonl", tmp_path / "rest.jsonl"
+    dump = lambda p, rows: p.write_text("".join(json.dumps(r) + "\n" for r in rows), encoding="utf-8")
+    dump(edu, [row(i, "E") for i in dom if dom[i] == "education"])
+    dump(rest, [row(i, "R") for i in dom if dom[i] != "education"])
+    a = [*world["cli"], "--assignment", str(asg), "--edu-preds", str(edu), "--rest-preds", str(rest), "--edu-prompt", str(edu_p), "--rest-prompt", str(reg_p)]
+    assert m.main([*a, "--split", "test"]) == 2
+    assert m.main(a) == 0
+    assert "verdict" in json.loads((world["tmp"] / "out" / "stronger_llm_dev.json").read_text(encoding="utf-8"))
+    assert m.main([*a, "--llm-targets"]) == 0 and (world["tmp"] / "out" / "stronger_llm_targets_dev.json").exists()
+    dump(rest, [row(i, "E") for i in dom if dom[i] != "education"])               # wrong prompt
+    assert m.main(a) == 2
+    dump(rest, [row(i, "R") for i in dom if dom[i] != "education"][1:])           # a comment is missing
+    assert m.main(a) == 2
+
+
+# ---- T: targets that depend on the LLM ----
+
+def _cmi_world(n=900, seed=6):
+    """The small model errs equally at every CMI; the LLM is right only at high CMI. Targets that depend on the LLM must be able to use mixing."""
+    rng = np.random.default_rng(seed)
+    lab, ids = ["negative", "neutral", "positive"], [f"i{j:04d}" for j in range(n)]
+    gold = [lab[k] for k in rng.integers(0, 3, n)]
+    cmi = rng.uniform(0, 45, n)
+    wrong = lambda g: lab[(lab.index(g) + 1) % 3]
+    probs = rng.dirichlet([2, 2, 2], n)
+    small = {("phobert", s): [Pred(i, "phobert", s, g if rng.random() < 0.6 else wrong(g), [float(x) for x in p]) for i, g, p in zip(ids, gold, probs)] for s in (1, 2)}
+    llm = [Pred(i, "llm", 1, g if rng.random() < (0.95 if c > 20 else 0.2) else wrong(g), None) for i, g, c in zip(ids, gold, cmi)]
+    zero = {f: 0.0 for f in RD.MIX_FEATURES}
+    mix = {i: zero | {"cmi": float(c), "n_tokens": 6} for i, c in zip(ids, cmi)}
+    return E.SplitData(ids, gold, small, llm, mix)
+
+
+def test_llm_targets_find_mixing_when_it_marks_where_the_llm_is_right():
+    d = _cmi_world()
+    r = F.llm_target_report(d, d.llm, {"phobert": "B3a"}, n_boot=300)
+    assert r["verdict"] == "mixing helps on dev"
+    assert min(t["delta_f1"] for t in r["main"]) > 0.02 and {t["target"] for t in r["main"]} == {"b", "signed"}
+
+
+def test_llm_target_report_shape_and_signed_scores(world):
+    d = _dev(world)
+    r = F.llm_target_report(d, _strong(d, 0.8), RCONF, n_boot=5)
+    assert len(r["main"]) == 12 and all("p_holm" in t for t in r["main"])
+    assert len(r["interact_minus_conf_len"]) == len(r["mix_minus_rconf"]) == 12
+    assert set(r["f1"]["phobert"]["0.1"]) == {"rconf"} | {f"{t}:{n}" for t in ("b", "signed") for n in ("conf_len", "conf_len_mix", "interact")}
+    same = F.rescue_harm_report(d, {i: "social" for i in d.ids}, RCONF, n_boot=2)["signed_target"]
+    old = [t["delta_f1"] for t in F.llm_target_report(d, d.llm, RCONF, n_boot=2)["main"] if t["target"] == "signed"]
+    assert old == pytest.approx([t["delta_f1"] for t in same])

@@ -571,13 +571,44 @@ def test_interaction_macros(tmp_path):
     m = _macros((out / "numbers.tex").read_text(encoding="utf-8"))
     assert (m["InterMin"], m["InterMax"], m["InterUpper"], m["InterMinP"]) == ("$-$0.004", "0.003", "0.007", "0.983")
     assert (m["InterAddMax"], m["GbmMixMin"], m["GbmMixMax"], m["GbmLinMin"]) == ("0.005", "$-$0.003", "0.001", "$-$0.010")
+    assert (m["InterAddTopDelta"], m["InterAddTopCi"]) == ("0.005", "[0.0001, 0.0099]")
     assert m["LatSmallPninefive"] == "91"
+
+
+def test_stronger_llm_exports(tmp_path):
+    r, out = tmp_path / "results", tmp_path / "gen"
+    ms, bs = ("phobert", "xlmr"), (0.1, 0.2, 0.3)
+    row = lambda d, hi, **k: [{"model": m, "budget": b, "delta_f1": d, "ci95": [d - 0.004, hi], **k} for m in ms for b in bs]
+    gap = lambda x: {"n": 450, "diff": x, "ci95": [x - 0.05, x + 0.04]}
+    _w(r / "exploratory/stronger_llm_dev.json", {
+        "condition": {"met": True, "n_high": 450, "high_cmi": {"phobert": gap(0.1037), "xlmr": gap(0.0711)}},
+        "llm": {"f1": 0.8612, "accuracy": {}, "minus_small": {m: {"social_cmi_le20": gap(0.11), "social_cmi_gt20": gap(0.116)} for m in ms}},
+        "main": row(-0.0021, 0.0026, p_holm=1.0)[:3] + row(0.0023, 0.0064, p_holm=0.881)[3:],
+        "interact_minus_conf_len": row(-0.0031, 0.0063), "rfull_minus_rconf": row(-0.0042, 0.0043),
+        "rconf_minus_small": row(0.0247, 0.03)[:3] + row(0.0519, 0.07)[3:],
+        "f1": {m: {"0.3": {"rconf": 0.864, "small": 0.8217}} for m in ms}})
+    t = lambda b, d: {"budget": b, "delta_f1": d, "ci95": [d - 0.003, d + 0.003]}
+    _w(r / "exploratory/sentimix_routing_test.json", {"n": 2981, "main": [t(b, -0.0016) for b in bs], "descriptive": {
+        "f1": {"small": [0.7], "llm": 0.69, **{f"{a}@{b}": 0.7 for a in "AB" for b in bs}}, "cmi_gt20": {"n": 1451, "b_minus_a": [t(b, 0.0005) for b in bs]}}})
+    tg = lambda d, hi: [{"target": t, "model": m, "budget": b, "delta_f1": d, "ci95": [d - 0.004, hi], "p_holm": 1.0} for t in ("b", "signed") for m in ms for b in bs]
+    _w(r / "exploratory/stronger_llm_targets_dev.json", {"main": tg(-0.0037, 0.0007)[:6] + tg(0.0012, 0.0056)[6:],
+        "interact_minus_conf_len": tg(-0.0032, 0.0048), "mix_minus_rconf": tg(-0.0057, 0.0039)})
+    assert xp.main(["--results", str(r), "--out-dir", str(out)]) == 0
+    m = _macros((out / "numbers.tex").read_text(encoding="utf-8"))
+    assert (m["TgtMixMin"], m["TgtMixMax"], m["TgtMixUpper"], m["TgtInterUpper"]) == ("$-$0.004", "0.001", "0.006", "0.005")
+    assert (m["StrFone"], m["StrGapPhobert"], m["StrGapCiPhobert"], m["StrGapXlmr"]) == ("0.861", "0.104", "[0.054, 0.144]", "0.071")
+    assert (m["StrMixMin"], m["StrMixMax"], m["StrMixUpper"], m["StrMixMinP"]) == ("$-$0.002", "0.002", "0.006", "0.881")
+    assert (m["StrGainMin"], m["StrGainMax"], m["StrNHigh"], m["StrInterUpper"]) == ("0.025", "0.052", "450", "0.006")
+    assert (m["StrSocLowPhobert"], m["StrSocHighPhobert"], m["StrRconfThirtyXlmr"]) == ("0.110", "0.116", "0.864")
+    tab = (out / "tab_followups.tex").read_text(encoding="utf-8")
+    assert "10\\% & $-$0.002 [$-$0.006, 0.003] & 0.002 [$-$0.002, 0.006] & $-$0.002 [$-$0.005, 0.001] \\\\" in tab
 
 
 def test_hinglish_table_placeholder(tmp_path):
     out = tmp_path / "gen"
     assert xp.main(["--results", str(tmp_path / "results"), "--out-dir", str(out)]) == 0
     assert "\\TBD{" in (out / "tab_hinglish.tex").read_text(encoding="utf-8")
+    assert "\\TBD{" in (out / "tab_followups.tex").read_text(encoding="utf-8")
 
 
 def test_relabelling_macros(tmp_path):
@@ -688,6 +719,7 @@ def test_split_clean_exports(tmp_path):
     m = _macros((out / "numbers.tex").read_text(encoding="utf-8"))
     assert (m["CleanTestChangedCmi"], m["CleanTestMin"], m["CleanTestMax"], m["CleanTestUpper"]) == ("32", "0.002", "0.002", "0.006")
     assert (m["CleanTestExactMax"], m["CleanTestExactUpper"]) == ("0.003", "0.007")
+    assert (m["CleanTestTopDelta"], m["CleanTestTopCi"]) == ("0.003", "[$-$0.0002, 0.0066]")
     assert (m["TestNetMin"], m["TestNetMax"], m["TestNetUp"], m["TestNetBelowRconf"]) == ("2.0", "2.0", "6", "6")
     assert "All, test & 30.0 / 20.0 & 33.0 / 21.0 & 30.0 / 20.0" in (out / "tab_rescue_short.tex").read_text(encoding="utf-8")
     assert "All & 30.0 / 20.0 & 33.0 / 21.0" in (out / "tab_rescue_test.tex").read_text(encoding="utf-8")

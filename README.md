@@ -2,7 +2,9 @@
 
 MixLens studies when to send a Vietnamese comment from a small sentiment classifier (PhoBERT or XLM-R) to a large language model (Qwen3.6-27B). It asks whether the amount of Vietnamese–English code-mixing in a comment helps a router beyond the small model's own confidence.
 
-**Main result.** In a pre-registered test on 1,200 comments, we detected no gain from adding code-mixing features to confidence: none of the six differences in macro-F1 was positive, and the upper 95% confidence limits, conditional on the trained models, were at most 0.003. When only the mixing features differ, a post-hoc comparison on the same test set shows no detectable gain either, but leaves room for one of up to about 0.006. Repeating it with a language identifier that saw no development or test comment does not change this. On development data, letting CMI change the weight of confidence brings no gain either. In all these experiments the LLM is no stronger than the small models, so the conclusion is limited to that case.
+**Main result.** In a pre-registered test on 1,200 comments, we detected no gain from adding code-mixing features to confidence: none of the six differences in macro-F1 was positive, and the upper 95% confidence limits, conditional on the trained models, were at most 0.003. When only the mixing features differ, a post-hoc comparison on the same test set shows no detectable gain either, but leaves room for one of up to about 0.007. Repeating it with a language identifier that saw no development or test comment does not change this. On development data, letting CMI change the weight of confidence brings no gain either.
+
+**A stronger LLM.** On development data only, DeepSeek V4 Pro is more accurate than both small models on heavily mixed comments. Mixing features still bring no detectable gain (upper limits of at most 0.006), also when the router learns a target that depends on this LLM.
 
 **Follow-up on Hinglish.** A similar post-hoc comparison on 2,981 SentiMix test tweets, about half of them heavily mixed, found no useful gain (upper limits of at most 0.002) by a rule fixed before the LLM was called. In that corpus, mixed tweets are not harder for the small model.
 
@@ -20,6 +22,7 @@ MixLens studies when to send a Vietnamese comment from a small sentiment classif
 | `results/` | Metrics, statistics and figures |
 | `docs/preregistered-plan.md` | English translation of the registered plan (hypotheses, tests, decision rules) |
 | `docs/sentimix-rule.md` | English translation of the rule for the SentiMix error-detection check, fixed before training |
+| `docs/stronger-llm-rule.md` | English translation of the rule for the run with a stronger LLM, fixed before its first answer |
 | `docs/sentimix-routing-rule.md` | English translation of the rule for the Hinglish routing follow-up, fixed before the LLM was called |
 | `paper/mixlens-extended.pdf` | Extended version of the paper, with all deviations and exploratory runs |
 | `notebooks/` | Kaggle notebooks for GPU training |
