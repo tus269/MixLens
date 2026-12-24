@@ -548,6 +548,7 @@ def test_hinglish_routing_exports(tmp_path):
     m = _macros((out / "numbers.tex").read_text(encoding="utf-8"))
     assert (m["HinN"], m["HinNHigh"], m["HinShareHigh"]) == (xp.fmt_int(2981), xp.fmt_int(1451), "49\\%")
     assert (m["HinFoneSmall"], m["HinFoneLlm"], m["HinGainTwenty"]) == ("0.696", "0.689", "0.015")
+    assert (m["HinGainTen"], m["HinGainThirty"]) == ("0.007", "0.018")
     assert (m["HinMixMin"], m["HinMixMax"], m["HinMixUpper"]) == ("$-$0.003", "$-$0.001", "0.002")
     assert (m["HinHighMax"], m["HinHighUpper"]) == ("0.001", "0.006")
     assert (m["HinFullMin"], m["HinFullMax"], m["HinFullUpper"]) == ("$-$0.010", "$-$0.005", "$-$0.001")
@@ -555,6 +556,22 @@ def test_hinglish_routing_exports(tmp_path):
     assert (m["HinDevGain"], m["HinDevGainCi"], m["HinNoEnUpper"]) == ("0.012", "[0.004, 0.019]", "0.004")
     tab = (out / "tab_hinglish.tex").read_text(encoding="utf-8")
     assert "20\\% & 0.711 & 0.708 & $-$0.003 [$-$0.006, 0.001] & 0.000 [$-$0.004, 0.004] \\\\" in tab
+
+
+def test_interaction_macros(tmp_path):
+    r, out = tmp_path / "results", tmp_path / "gen"
+    t = lambda d, hi, **k: {"model": "xlmr", "budget": 0.1, "delta_f1": d, "ci95": [d - 0.005, hi], **k}
+    _w(r / "exploratory/interaction_routers_dev.json", {
+        "interact_minus_conf_len": [t(-0.0042, 0.0019, p_holm=1.0), t(0.0025, 0.0070, p_holm=0.983)],
+        "interact_minus_additive": [t(-0.0010, 0.005), t(0.0051, 0.0099)],
+        "gbm_mix_minus_gbm_conf_len": [t(-0.0031, 0.003), t(0.0010, 0.0068)],
+        "gbm_mix_minus_additive": [t(-0.0099, -0.0018), t(-0.0003, 0.0065)]})
+    _w(r / "routing/cpu_latency.json", {"mean_latency_ms": 42.5, "p95_latency_ms": 91.26})
+    assert xp.main(["--results", str(r), "--out-dir", str(out)]) == 0
+    m = _macros((out / "numbers.tex").read_text(encoding="utf-8"))
+    assert (m["InterMin"], m["InterMax"], m["InterUpper"], m["InterMinP"]) == ("$-$0.004", "0.003", "0.007", "0.983")
+    assert (m["InterAddMax"], m["GbmMixMin"], m["GbmMixMax"], m["GbmLinMin"]) == ("0.005", "$-$0.003", "0.001", "$-$0.010")
+    assert m["LatSmallPninefive"] == "91"
 
 
 def test_hinglish_table_placeholder(tmp_path):
@@ -677,6 +694,7 @@ def test_split_clean_exports(tmp_path):
     assert (m["CleanChangedCmi"], m["CleanMax"], m["CleanUpper"], m["CleanSentMax"]) == ("35", "$-$0.002", "0.0015", "2.9\\%")
     assert (m["SignedMin"], m["SignedMax"], m["SignedUpper"]) == ("$-$0.005", "$-$0.005", "0.004")
     assert (m["GoldTagN"], m["GoldTagFlipMax"]) == ("107", "2.7") and (m["NetLossMin"], m["NetLossMax"]) == ("3.0", "3.0")
+    assert (m["RescueWithoutPhobert"], m["HarmWithoutPhobert"], m["RescueWithXlmr"], m["HarmWithXlmr"]) == ("40.0", "20.0", "38.0", "21.0")
     short, full = ((out / f).read_text(encoding="utf-8") for f in ("tab_rescue_short.tex", "tab_rescue.tex"))
     assert "Social media & 40.0 / 20.0 & 38.0 / 21.0 & 40.0 / 20.0 & 38.0 / 21.0" in short
     assert "10\\%" in full and "30\\%" in full and full.count("Neutral") == 3

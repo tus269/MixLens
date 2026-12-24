@@ -481,3 +481,45 @@ def test_split_clean_cli_test_runs_once(world, tmp_path):
     assert "exploratory split_clean_audit (post-hoc)" in world["acc"].read_text(encoding="utf-8")
     with pytest.raises(SystemExit):
         m.main(a)
+
+
+# ---- Q: interaction of CMI and confidence ----
+
+def test_interaction_router_uses_what_the_additive_one_cannot():
+    """p_max signals errors one way at low CMI and the other way at high CMI: the additive router cannot learn this, the interaction router can."""
+    rng = np.random.default_rng(3)
+    n = 2000
+    cmi, pm = rng.uniform(0, 50, n), rng.uniform(0.4, 1.0, n)
+    wrong = (rng.random(n) < np.where((cmi > 25) == (pm > 0.7), 0.8, 0.1)).astype(int)
+    probs = np.column_stack([pm, (1 - pm) * 0.6, (1 - pm) * 0.4])
+    X = R.Batch([str(i) for i in range(n)], probs, np.column_stack([cmi] + [rng.normal(size=n) for _ in range(6)]), np.full(n, 5))
+    folds = np.arange(n) % 5
+    auc = lambda mk: F.auc(wrong, R.crossfit(mk, X, wrong, folds)[0])
+    assert auc(lambda: F.RFullInteract("B3a")) > 0.75 > 0.65 > auc(lambda: R.make("R-full", rconf="B3a"))
+
+
+def test_interaction_scaling_uses_training_rows_only():
+    rng = np.random.default_rng(4)
+    mk = lambda n, shift: R.Batch([str(i) for i in range(n)], rng.dirichlet([1, 1, 1], n), rng.normal(size=(n, 7)) + shift, np.full(n, 5))
+    tr, te = mk(60, 0), mk(10, 100)
+    r = F.RFullInteract("B3a").fit(tr, np.arange(60) % 2)
+    before = [x.copy() for x in r.scale]
+    r.score(te)
+    assert all(np.array_equal(a, b) for a, b in zip(before, r.scale)) and abs(r.scale[0][0]) < 1
+    assert r.features(tr).shape[1] == R.make("R-full", rconf="B3a").features(tr).shape[1] + 3
+
+
+def test_interaction_report_reproduces_the_matched_contrast(world):
+    d = _dev(world)
+    dom = {i: "social" if j % 2 else "education" for j, i in enumerate(d.ids)}
+    ref = F.matched_report(d, dom, RCONF, (0.2, 2.0), n_boot=5)["mixing_given_length"]
+    r = F.interaction_report(d, dom, RCONF, n_boot=5)
+    assert [t["delta_f1"] for t in r["additive_minus_conf_len"]] == pytest.approx([t["delta_f1"] for t in ref])
+    assert len(r["interact_minus_conf_len"]) == 6 and all("p_holm" in t for t in r["interact_minus_conf_len"])
+    assert set(r["auc"]["phobert"]) == {"all", "social"} and "gbm_mix_minus_gbm_conf_len" in r
+    assert r["split"] == "dev" and r["verdict"].endswith("on dev")
+
+
+def test_interaction_cli_refuses_test(world):
+    m = load_expl("interaction_routers")
+    assert m.main([*world["cli"], "--split", "test"]) == 2

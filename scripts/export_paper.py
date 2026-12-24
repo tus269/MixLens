@@ -517,6 +517,11 @@ def collect_exploratory(res: Results) -> list[Entry]:
     add("GoldTagFlipMax", f"{max(t['n_changed'] for t in gt):.1f}" if gt else None, src_s, "their decisions that change with these tags, largest cell, seed mean")
     cnt = _get(sc, "rescue_harm", "counts") or {}
     loss = [_rescue(v, "conf_len", "all", "net") - _rescue(v, "conf_len_mix", "all", "net") for bm in cnt.values() for v in bm.values()]
+    for m in ("phobert", "xlmr"):
+        for name, router in (("Without", "conf_len"), ("With", "conf_len_mix")):
+            for w, what in (("Rescue", "rescue"), ("Harm", "harm")):
+                c = _get(cnt, m, "0.2")
+                add(f"{w}{name}{m.capitalize()}", f"{_rescue(c, router, 'all', what):.1f}" if c else None, src_s, f"{what}s among 300 dev comments, {m}, {router}")
     add("NetLossMin", f"{min(loss):.1f}" if loss else None, src_s, "net rescues lost when mixing is added, per 1,500 dev comments, smallest of 6")
     add("NetLossMax", f"{max(loss):.1f}" if loss else None, src_s, "same, largest of 6")
     st, src_st = res.load("exploratory/split_clean_test.json"), "results/exploratory/split_clean_test.json"
@@ -556,6 +561,19 @@ def collect_exploratory(res: Results) -> list[Entry]:
     for name, k in (("Low", "cmi_le20"), ("High", "cmi_gt20")):
         add(f"SmixErr{name}", pct(_get(sx, "main", "descriptive", "error_rate", k)), src_x, f"error rate, {k}")
         add(f"SmixAuc{name}", fmt(_get(sx, "main", "descriptive", "auc_pmax", k)), src_x, f"AUC of p_max, {k}")
+    iq, src_i = res.load("exploratory/interaction_routers_dev.json"), "results/exploratory/interaction_routers_dev.json"
+    for name, k in (("Inter", "interact_minus_conf_len"), ("InterAdd", "interact_minus_additive"), ("GbmMix", "gbm_mix_minus_gbm_conf_len"),
+                    ("GbmLin", "gbm_mix_minus_additive")):
+        rows = _get(iq, k)
+        add(f"{name}Min", fmt(min(t["delta_f1"] for t in rows)) if rows else None, src_i, f"{k}, smallest of 6")
+        add(f"{name}Max", fmt(max(t["delta_f1"] for t in rows)) if rows else None, src_i, f"{k}, largest of 6")
+        add(f"{name}Upper", fmt(max(t["ci95"][1] for t in rows)) if rows else None, src_i, f"{k}, largest upper 95% limit")
+    lin = _get(iq, "gbm_mix_minus_additive")
+    add("GbmLinDrop", fmt(-min(t["delta_f1"] for t in lin)) if lin else None, src_i, "largest loss of gradient boosting against logistic")
+    ps = [t["p_holm"] for t in _get(iq, "interact_minus_conf_len") or []]
+    add("InterMinP", fmt(min(ps)) if ps else None, src_i, "smallest Holm-adjusted p")
+    lat = res.load("routing/cpu_latency.json")
+    add("LatSmallPninefive", None if lat is None else f"{lat['p95_latency_ms']:.0f}", "results/routing/cpu_latency.json", "95th percentile, ms")
     hin, src_h = res.load("exploratory/sentimix_routing_test.json"), "results/exploratory/sentimix_routing_test.json"
     hd, hf = _get(hin, "descriptive"), _get(hin, "descriptive", "f1")
     n_all, n_high = _get(hin, "n"), _get(hd, "cmi_gt20", "n")
@@ -565,7 +583,8 @@ def collect_exploratory(res: Results) -> list[Entry]:
     add("HinShareHigh", pct(n_high / n_all) if n_high and n_all else None, src_h, "their share")
     add("HinFoneSmall", fmt(small), src_h, "XLM-R macro-F1, seed mean")
     add("HinFoneLlm", fmt(_get(hf, "llm")), src_h, "LLM macro-F1")
-    add("HinGainTwenty", fmt(hf["A@0.2"] - small) if hf else None, src_h, "router without mixing at 20% minus XLM-R")
+    for name, B in (("Ten", "0.1"), ("Twenty", "0.2"), ("Thirty", "0.3")):
+        add(f"HinGain{name}", fmt(hf[f"A@{B}"] - small) if hf else None, src_h, f"router without mixing at {B} minus XLM-R")
     for name, rows, what in (("Mix", _get(hin, "main"), "with minus without mixing, all tweets"),
                              ("High", _get(hd, "cmi_gt20", "b_minus_a"), "same, CMI > 20"),
                              ("NoEn", _get(hd, "without_mostly_english", "b_minus_a"), "same, without mostly English tweets"),

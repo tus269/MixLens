@@ -26,6 +26,8 @@ from mixlens.routing import metrics as M
 from mixlens.routing import router_data as RD
 from mixlens.routing import routers as R
 from mixlens.routing.exploratory import HIGH_CMI, STATUS, RFullAblated, _auc, _delta_auc, _score_by_fold, ece
+from mixlens.routing.exploratory import RFullGBM
+from mixlens.routing.exploratory import _auc as auc
 
 BUDGETS = (0.1, 0.2, 0.3)
 TARGETS = ("a", "b", "adv")
@@ -659,3 +661,69 @@ def rescue_harm_test_report(dev: E.SplitData, test: E.SplitData, domains: Mappin
                         per.append({"seed": key[1], "n_sent": int(s.sum())} | cell)
                     counts.setdefault(how, {}).setdefault(model, {}).setdefault(str(B), {})[name] = {"per_seed": per}
     return {"n": n, "counts": counts}
+
+
+# ---------------- Q (log 2026-12-24): interaction of CMI and confidence ----------------
+
+class RFullInteract(RFullAblated):
+    """R-full plus the products of CMI with p_max, margin and entropy; each factor standardised on the fitting rows."""
+    name = "R-full-interact"
+
+    def _parts(self, X) -> np.ndarray:
+        return np.column_stack([np.asarray(X.mix, dtype=float)[:, RD.MIX_FEATURES.index("cmi")], RD.conf_features(X.probs)])
+
+    def fit(self, X, y):
+        a = self._parts(X)
+        sd = a.std(axis=0)
+        self.scale = (a.mean(axis=0), np.where(sd > 0, sd, 1.0))
+        return super().fit(X, y)
+
+    def features(self, X):
+        z = (self._parts(X) - self.scale[0]) / self.scale[1]
+        return np.column_stack([super().features(X), z[:, :1] * z[:, 1:]])
+
+
+def interaction_report(d: E.SplitData, domains: Mapping[str, str], rconf: Mapping[str, str], n_boot: int = 1000,
+                       seed: int = RD.SEED) -> dict:
+    rd = RD.build(d.ids, d.gold, d.small, d.llm, d.mix)
+    ix = lambda preds: np.asarray([LABELS.index(p.pred) if p.pred in LABELS else -1 for p in preds])
+    g, llm, n = RD.gold_index(d.gold), ix(d.llm), len(d.ids)
+    groups = {"all": np.ones(n, bool), "social": np.asarray([domains[i] == REF_DOMAIN for i in d.ids])}
+    draws = np.random.default_rng(seed).integers(0, n, (n_boot, n))
+
+    def compare(px, py) -> dict:
+        f = lambda i: float(np.mean([f1_idx(g[i], a[i]) - f1_idx(g[i], b[i]) for a, b in zip(px, py)]))
+        boots = np.asarray([f(i) for i in draws])
+        return {"delta_f1": f(np.arange(n)), "ci95": _ci(boots), "p_one_sided": float((1 + np.sum(boots <= 0)) / (n_boot + 1))}
+
+    contrasts = {"interact_minus_conf_len": ("interact", "conf_len"), "additive_minus_conf_len": ("conf_len_mix", "conf_len"),
+                 "interact_minus_additive": ("interact", "conf_len_mix"), "gbm_mix_minus_gbm_conf_len": ("gbm_mix", "gbm_conf_len"),
+                 "gbm_mix_minus_additive": ("gbm_mix", "conf_len_mix")}
+    out: dict = {"f1": {}, "auc": {}, **{c: [] for c in contrasts}}
+    for model in sorted({k[0] for k in rd.keys}):
+        rc, drop = rconf[model], MATCHED["conf_len"]
+        mk = {"conf_len": lambda: RFullAblated(rc, drop=drop), "conf_len_mix": lambda: RFullAblated(rc), "interact": lambda: RFullInteract(rc),
+              "gbm_conf_len": lambda: RFullGBM(rc, drop=drop), "gbm_mix": lambda: RFullGBM(rc)}
+        per, aucs = defaultdict(list), defaultdict(list)
+        for key in (k for k in rd.keys if k[0] == model):
+            X, y, small = E.make_batch(d, key, None), rd.label("a", key), ix(d.small[key])
+            for name, f in mk.items():
+                s = R.crossfit(f, X, y, rd.folds)[0]
+                for B in BUDGETS:
+                    per[name, B].append(np.where(M.rank_send(s, d.ids, B), llm, small))
+                for q, m in groups.items():
+                    aucs[q, name].append(auc(y[m], s[m]))
+        out["f1"][model] = {str(B): {nm: float(np.mean([f1_idx(g, p) for p in per[nm, B]])) for nm in mk} for B in BUDGETS}
+        out["auc"][model] = {q: {nm: float(np.mean(aucs[q, nm])) for nm in mk} for q in groups}
+        for c, (a, b) in contrasts.items():
+            for B in BUDGETS:
+                t = compare(per[a, B], per[b, B])
+                if c != "interact_minus_conf_len":
+                    t.pop("p_one_sided")
+                out[c].append({"model": model, "budget": B} | t)
+    ts = out["interact_minus_conf_len"]
+    for t, p in zip(ts, holm([t["p_one_sided"] for t in ts])):
+        t["p_holm"] = p
+    adds = any(t["delta_f1"] > 0 and t["p_holm"] < ALPHA for t in ts)
+    return {"status": STATUS, "split": "dev", "n": n, "n_boot": n_boot, "seed": seed, "rconf": dict(rconf), **out,
+            "verdict": "mixing adds when it can change the weight of confidence, on dev" if adds else "no gain found on dev"}
