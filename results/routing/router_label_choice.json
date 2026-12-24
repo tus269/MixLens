@@ -1,0 +1,30 @@
+{
+  "label": "a",
+  "rule": "b if every (model, seed) has ≥ 150 positives under (b) on dev, otherwise a",
+  "n_dev": 1500,
+  "counts_a": {
+    "phobert_13": 286,
+    "phobert_42": 279,
+    "phobert_2027": 290,
+    "xlmr_13": 257,
+    "xlmr_42": 258,
+    "xlmr_2027": 265
+  },
+  "counts_b": {
+    "phobert_13": 134,
+    "phobert_42": 125,
+    "phobert_2027": 135,
+    "xlmr_13": 114,
+    "xlmr_42": 111,
+    "xlmr_2027": 119
+  },
+  "decided": true,
+  "meta": {
+    "mixlid_version": "0.1.0",
+    "git_commit": "4913438ded8d32710afc89e1df380c9572a36b24",
+    "input_sha256": "f240fbcfa710b0869d66849d3114ce095fe1361f99fb46630293b45e030c14bf",
+    "seed": 2027,
+    "created_at": "2026-12-20T04:34:10+00:00",
+    "charngram_sha256": "2f9fc03e6ed3a87c6ef766902651a5b2c107184c480de1c14de8fd385295ad8c"
+  }
+}

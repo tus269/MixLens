@@ -1,0 +1,95 @@
+{
+  "status": "exploratory",
+  "split": "dev",
+  "high_cmi": 20.0,
+  "n_boot": 1000,
+  "seed": 2027,
+  "models": {
+    "phobert": {
+      "groups": {
+        "social_le20": {
+          "n": 316,
+          "error_rate": 0.33438818565400846,
+          "auc_pmax": 0.7019559166478597,
+          "ece": 0.20052180043126963
+        },
+        "social_gt20": {
+          "n": 413,
+          "error_rate": 0.3341404358353511,
+          "auc_pmax": 0.633649211191368,
+          "ece": 0.18659730333777758
+        },
+        "other_le20": {
+          "n": 734,
+          "error_rate": 0.05267938237965486,
+          "auc_pmax": 0.9095786442693202,
+          "ece": 0.03092496753496865
+        }
+      },
+      "within": {
+        "estimate": 0.06830670545649176,
+        "ci95": [
+          0.0036563233902296368,
+          0.13891106348175655
+        ],
+        "n_valid": 1000
+      },
+      "domain_low_cmi": {
+        "estimate": 0.2076227276214604,
+        "ci95": [
+          0.13976225723316618,
+          0.2787934800271677
+        ],
+        "n_valid": 1000
+      },
+      "verdict": "present within social media"
+    },
+    "xlmr": {
+      "groups": {
+        "social_le20": {
+          "n": 316,
+          "error_rate": 0.2858649789029536,
+          "auc_pmax": 0.6940353841154564,
+          "ece": 0.154432532719419
+        },
+        "social_gt20": {
+          "n": 413,
+          "error_rate": 0.29620661824051653,
+          "auc_pmax": 0.673338214149399,
+          "ece": 0.1663516633350874
+        },
+        "other_le20": {
+          "n": 734,
+          "error_rate": 0.059491371480472295,
+          "auc_pmax": 0.9035276053631502,
+          "ece": 0.03657746189134324
+        }
+      },
+      "within": {
+        "estimate": 0.020697169966057416,
+        "ci95": [
+          -0.04731225615505432,
+          0.08928634734139738
+        ],
+        "n_valid": 1000
+      },
+      "domain_low_cmi": {
+        "estimate": 0.20949222124769384,
+        "ci95": [
+          0.14506431568688777,
+          0.2810064197655831
+        ],
+        "n_valid": 1000
+      },
+      "verdict": "not detectable within social media"
+    }
+  },
+  "meta": {
+    "mixlid_version": "0.1.0",
+    "git_commit": "82263c56888a5ea6c3c51b9ffb5ea4fb9cc192d7",
+    "input_sha256": "24ff9b7b02108703c5c92d7381728656b1914c38dbe02be2449b71c7cb0f64ce",
+    "seed": 2027,
+    "created_at": "2026-12-22T14:56:41+00:00",
+    "charngram_sha256": "2f9fc03e6ed3a87c6ef766902651a5b2c107184c480de1c14de8fd385295ad8c"
+  }
+}

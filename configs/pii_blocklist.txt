@@ -1,0 +1,4 @@
+# Names to replace with <USER> when anonymising self-collected data (SRS FR-DATA-2).
+# One name per line, case-insensitive, whole-word match. Maintained by the user.
+# Do not put real names taken from the data in the committed file if they could identify a writer;
+# if needed, keep the real list in data/interim/pii_blocklist.txt and pass it with --blocklist.

@@ -1,0 +1,17 @@
+# Prices for the cost model (SRS FR-COST-1, src/mixlens/cost.py). Every price has a source and a date.
+llm:
+  name: qwen3.6-27b
+  endpoint: deepinfra/fp8/flex
+  input_usd_per_mtok: 0.256
+  output_usd_per_mtok: 2.56
+  source: "openrouter.ai, endpoint deepinfra/fp8/flex, read on 2026-12-03 (knowledge/_meta/log.md)"
+
+small:
+  # Decision R3 (plan routing-eval): measure the small model's mean CPU latency on 200 dev samples on a
+  # laptop, then c_cpu = CPU VM price (USD/hour) × time. Uses mixlens.cost.c_cpu_from_latency.
+  # Leave null until measured; evaluate_routing.py --split test stops while it is null.
+  # Measured 2026-12-20: results/routing/cpu_latency.json (PhoBERT, 200 dev comments, batch 1, incl. word segmentation); log clarification R3.
+  c_cpu_usd_per_sample: 1.0538e-06
+  mean_latency_ms: 42.5064
+  cpu_vm_usd_per_hour: 0.08925
+  cpu_vm_source: "AWS EC2 c7i.large (2 vCPU, 4 GiB), on-demand Linux, us-east-1; doit.com and calculator.holori.com, read on 2026-12-20"

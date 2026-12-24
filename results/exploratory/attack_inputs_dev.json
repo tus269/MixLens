@@ -1,0 +1,37 @@
+{
+  "status": "exploratory",
+  "split": "dev",
+  "seed": 2027,
+  "words": [
+    "about",
+    "also",
+    "anyway",
+    "everyone",
+    "group",
+    "just",
+    "link",
+    "online",
+    "other",
+    "people",
+    "post",
+    "something",
+    "team",
+    "thing",
+    "time",
+    "today",
+    "update",
+    "weekend",
+    "with"
+  ],
+  "n": 375,
+  "k": [
+    1,
+    2,
+    3
+  ],
+  "still_cmi0": {
+    "k1": 3,
+    "k2": 3,
+    "k3": 3
+  }
+}

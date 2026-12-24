@@ -1,0 +1,45 @@
+{
+  "n_sentences": 100,
+  "n_span_mismatch": 0,
+  "all_tokens": {
+    "n": 2092,
+    "agreement": 0.9847036328871893,
+    "kappa": 0.9664567373384756
+  },
+  "word_tokens": {
+    "n": 1850,
+    "agreement": 0.9827027027027027,
+    "kappa": 0.9484549098004457
+  },
+  "confusion": {
+    "vi": {
+      "vi": 1485,
+      "en": 8,
+      "unk": 4
+    },
+    "univ": {
+      "univ": 91,
+      "unk": 3,
+      "vi": 2,
+      "en": 4
+    },
+    "en": {
+      "en": 135,
+      "vi": 1,
+      "univ": 7
+    },
+    "unk": {
+      "unk": 107,
+      "univ": 1,
+      "vi": 2
+    }
+  },
+  "meta": {
+    "mixlid_version": "0.1.0",
+    "git_commit": "3a402d446a7cee0056a88b8cc1f309eea1f42604",
+    "input_sha256": "f236150574ef7917d552e32df271e9c6b4bcfa88a27746d5b174c6a61d9087e8",
+    "seed": 2027,
+    "created_at": "2026-12-18T13:39:01+00:00",
+    "charngram_sha256": "2f9fc03e6ed3a87c6ef766902651a5b2c107184c480de1c14de8fd385295ad8c"
+  }
+}

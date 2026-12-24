@@ -1,0 +1,245 @@
+{
+  "counts": {
+    "dev": 1500,
+    "test": 1200,
+    "unused": 21492,
+    "train": 28715
+  },
+  "n_high_test": 360,
+  "merged_bins": false,
+  "shortfalls": [],
+  "quota_table": [
+    {
+      "split": "test",
+      "bin": "0",
+      "domain": "ecommerce",
+      "taken": 100,
+      "available": 2535
+    },
+    {
+      "split": "test",
+      "bin": "0",
+      "domain": "education",
+      "taken": 100,
+      "available": 14526
+    },
+    {
+      "split": "test",
+      "bin": "0",
+      "domain": "social",
+      "taken": 100,
+      "available": 25122
+    },
+    {
+      "split": "test",
+      "bin": "0-10",
+      "domain": "ecommerce",
+      "taken": 100,
+      "available": 2794
+    },
+    {
+      "split": "test",
+      "bin": "0-10",
+      "domain": "education",
+      "taken": 100,
+      "available": 791
+    },
+    {
+      "split": "test",
+      "bin": "0-10",
+      "domain": "social",
+      "taken": 100,
+      "available": 2638
+    },
+    {
+      "split": "test",
+      "bin": "10-20",
+      "domain": "ecommerce",
+      "taken": 80,
+      "available": 384
+    },
+    {
+      "split": "test",
+      "bin": "10-20",
+      "domain": "education",
+      "taken": 80,
+      "available": 270
+    },
+    {
+      "split": "test",
+      "bin": "10-20",
+      "domain": "social",
+      "taken": 80,
+      "available": 2047
+    },
+    {
+      "split": "test",
+      "bin": "20-30",
+      "domain": "ecommerce",
+      "taken": 24,
+      "available": 24
+    },
+    {
+      "split": "test",
+      "bin": "20-30",
+      "domain": "education",
+      "taken": 42,
+      "available": 42
+    },
+    {
+      "split": "test",
+      "bin": "20-30",
+      "domain": "social",
+      "taken": 114,
+      "available": 543
+    },
+    {
+      "split": "test",
+      "bin": ">30",
+      "domain": "ecommerce",
+      "taken": 4,
+      "available": 4
+    },
+    {
+      "split": "test",
+      "bin": ">30",
+      "domain": "education",
+      "taken": 28,
+      "available": 28
+    },
+    {
+      "split": "test",
+      "bin": ">30",
+      "domain": "social",
+      "taken": 148,
+      "available": 615
+    },
+    {
+      "split": "dev",
+      "bin": "0",
+      "domain": "ecommerce",
+      "taken": 109,
+      "available": 2444
+    },
+    {
+      "split": "dev",
+      "bin": "0",
+      "domain": "education",
+      "taken": 109,
+      "available": 14441
+    },
+    {
+      "split": "dev",
+      "bin": "0",
+      "domain": "social",
+      "taken": 108,
+      "available": 25051
+    },
+    {
+      "split": "dev",
+      "bin": "0-10",
+      "domain": "ecommerce",
+      "taken": 113,
+      "available": 2719
+    },
+    {
+      "split": "dev",
+      "bin": "0-10",
+      "domain": "education",
+      "taken": 113,
+      "available": 736
+    },
+    {
+      "split": "dev",
+      "bin": "0-10",
+      "domain": "social",
+      "taken": 113,
+      "available": 2615
+    },
+    {
+      "split": "dev",
+      "bin": "10-20",
+      "domain": "ecommerce",
+      "taken": 95,
+      "available": 330
+    },
+    {
+      "split": "dev",
+      "bin": "10-20",
+      "domain": "education",
+      "taken": 96,
+      "available": 228
+    },
+    {
+      "split": "dev",
+      "bin": "10-20",
+      "domain": "social",
+      "taken": 95,
+      "available": 2054
+    },
+    {
+      "split": "dev",
+      "bin": "20-30",
+      "domain": "ecommerce",
+      "taken": 11,
+      "available": 11
+    },
+    {
+      "split": "dev",
+      "bin": "20-30",
+      "domain": "education",
+      "taken": 16,
+      "available": 16
+    },
+    {
+      "split": "dev",
+      "bin": "20-30",
+      "domain": "social",
+      "taken": 197,
+      "available": 460
+    },
+    {
+      "split": "dev",
+      "bin": ">30",
+      "domain": "education",
+      "taken": 9,
+      "available": 9
+    },
+    {
+      "split": "dev",
+      "bin": ">30",
+      "domain": "social",
+      "taken": 216,
+      "available": 493
+    }
+  ],
+  "human_labels_needed": 1221,
+  "config": {
+    "seed": 2027,
+    "test_size": 1200,
+    "dev_size": 1500,
+    "bin_shares": {
+      "0": 0.25,
+      "0-10": 0.25,
+      "10-20": 0.2,
+      "20-30": 0.15,
+      ">30": 0.15
+    },
+    "domain_allocation": "equal",
+    "self_collected_train_cmi0_ratio": 1.0,
+    "min_high_test": 300,
+    "force_dev": "results/pilot/llm_pilot_ids.txt",
+    "not_test": "annotation/lid_gold_ids.txt",
+    "prefer_eval": "annotation/sentiment_gold.jsonl",
+    "protect_in_dedup": true,
+    "decided": true
+  },
+  "meta": {
+    "mixlid_version": "0.1.0",
+    "git_commit": "f0755d2c2db375e0c17822b8751004157a31e08f",
+    "input_sha256": "d5a8e2313fb377d726c6988371359e064335c59a25b65ac612a551591e526b8a",
+    "seed": 2027,
+    "created_at": "2026-12-05T05:05:51+00:00",
+    "charngram_sha256": "2f9fc03e6ed3a87c6ef766902651a5b2c107184c480de1c14de8fd385295ad8c"
+  }
+}

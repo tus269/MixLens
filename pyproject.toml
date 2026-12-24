@@ -1,0 +1,27 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "mixlid"
+version = "0.1.0"
+description = "Token-level language ID (vi/en/univ/unk) and code-mixing features for Vietnamese-English text"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+dependencies = [
+    "regex",          # Apache-2.0
+    "scikit-learn",   # BSD-3-Clause
+    "joblib",         # BSD-3-Clause
+    "numpy",          # BSD-3-Clause
+    "pyyaml",         # MIT
+]
+
+[project.optional-dependencies]
+dev = ["pytest", "pytest-cov"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/mixlid", "src/mixlens"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["slow: performance tests, run with -m slow"]

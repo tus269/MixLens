@@ -1,0 +1,97 @@
+# Data sources and licences (SRS FR-DATA-1). The loaders read this file to fill in the provenance fields.
+# Raw data lives in data/raw/ and is not committed.
+
+uit-vsfc:
+  description: UIT-VSFC, student feedback (16,175 sentences; 3-class sentiment and topic labels)
+  url: https://huggingface.co/datasets/uitnlp/vietnamese_students_feedback
+  retrieved: 2026-12-03
+  files: data/raw/vsfc/{train,validation,test}.parquet  # parquet version converted by Hugging Face
+  citation: Nguyen et al., KSE 2018
+  license: unknown  # the Hugging Face card says "unknown"; the original repo github.com/kietnv/uit-vsfc has no licence
+  redistributable: false
+  commercial_ok: false
+  domain: education
+  loader: vsfc
+  role: labelled
+  text_field: sentence
+  inputs:
+    - {path: data/raw/vsfc/train.jsonl, id_prefix: vsfc}
+    - {path: data/raw/vsfc/validation.jsonl, id_prefix: vsfc}
+    - {path: data/raw/vsfc/test.jsonl, id_prefix: vsfc}
+
+uit-visfd:
+  description: UIT-ViSFD, e-commerce phone reviews (11,122 comments; 10 aspects, 3 polarities)
+  url: https://github.com/LuongPhan/UIT-ViSFD
+  retrieved: 2026-12-03
+  files: data/raw/visfd/{Train,Dev,Test}.csv
+  citation: Phan et al., SA2SL 2021 (Springer)
+  license: research-only  # README: "freely available for research purposes"; commercial use requires contacting the authors; no LICENSE file
+  redistributable: false
+  commercial_ok: false
+  domain: ecommerce
+  loader: visfd  # a sentence label only when all polar aspects agree; other sentences are dropped
+  role: labelled
+  text_field: comment
+  inputs:
+    - {path: data/raw/visfd/Train.csv, id_prefix: visfd}
+    - {path: data/raw/visfd/Dev.csv, id_prefix: visfd}
+    - {path: data/raw/visfd/Test.csv, id_prefix: visfd}
+
+vietmix:
+  description: VietMix test set, about 1,000 naturally code-mixed Vietnamese–English Threads posts with expert English translations; PII removed
+  url: https://huggingface.co/datasets/razent/vietmix
+  retrieved: 2026-12-03  # licence accepted on Hugging Face (gated auto)
+  files: data/raw/vietmix/vietmix_test_set.jsonl
+  citation: Tran et al., EACL 2026 (doi 10.18653/v1/2026.eacl-long.342)
+  license: VietMix Research-Only Data License Agreement v1.0  # non-commercial research only; evaluation allowed; no redistribution and no inclusion in other datasets
+  license_note: "The paper (§10) states CC BY-NC-SA 4.0, while the Hugging Face version uses a stricter DUA; we follow the Hugging Face version. The authors confirmed by email on 2026-12-03 that we may label sentiment, send texts to LLM APIs for evaluation, and publish labels by row index (without text)."
+  labels_release_ok: true  # labels + row index only, no text
+  redistributable: false
+  commercial_ok: false
+  domain: social
+  n_samples: 1002  # fields vi (code-mixed text) and en (translation)
+  loader: unlabelled
+  role: eval_only
+  text_field: vi
+  inputs:
+    - {path: data/raw/vietmix/vietmix_test_set.jsonl, id_prefix: vietmix}
+  use: dev/test only  # deviation 2026-12-03; text is never written to a committed file
+
+uit-vihsd:
+  description: UIT-ViHSD, about 33K Facebook/YouTube comments (entertainment, celebrities, society, politics); original labels are CLEAN/OFFENSIVE/HATE, no sentiment labels
+  url: https://huggingface.co/datasets/uitnlp/vihsd
+  retrieved: 2026-12-03  # access form submitted on Hugging Face (gated auto)
+  files: data/raw/vihsd/{train,dev,test}.csv
+  citation: Luu et al., IEA/AIE 2021 (Springer)
+  license: MIT  # per the uitnlp/vihsd card; the SEACrowd mirror says unknown; gated access
+  redistributable: false  # kept false until the access terms are read
+  commercial_ok: false  # kept false: content originates from Facebook/YouTube
+  domain: social
+  n_samples: 33400  # train 24,048, dev 2,672, test 6,680; columns free_text, label_id
+  loader: unlabelled  # label_id is a hate-speech label, not a sentiment label
+  role: self_collected
+  text_field: free_text
+  inputs:
+    - {path: data/raw/vihsd/train.csv, id_prefix: vihsd-train}
+    - {path: data/raw/vihsd/dev.csv, id_prefix: vihsd-dev}
+    - {path: data/raw/vihsd/test.csv, id_prefix: vihsd-test}
+  use: filtered by CMI; train uses LLM labels, dev/test are labelled by a human
+
+voz-hsd:
+  description: VOZ-HSD, 10.7 million comments from the Voz forum (technology), machine-assigned HATE/CLEAN labels
+  url: https://huggingface.co/datasets/tarudesu/VOZ-HSD
+  retrieved: not downloaded  # fallback, used only if VietMix + ViHSD give fewer than 800 samples with CMI > 20
+  citation: Luan Thanh Nguyen, ViHateT5, Findings of ACL 2024
+  license: research-only  # README: "only used for research purposes"
+  redistributable: false
+  commercial_ok: false
+  domain: tech-forum
+
+scowl-50:
+  description: SCOWL 2020.12.07 English word lists, sizes 10–50, english-words and american-words
+  url: https://downloads.sourceforge.net/wordlist/scowl-2020.12.07.tar.gz
+  retrieved: 2026-12-03
+  files: data/raw/scowl/, data/raw/en_words_scowl50.txt
+  license: SCOWL permissive (MIT-like; "use, copy, modify, distribute and sell ... for any purpose"), copyright notice kept
+  redistributable: true
+  commercial_ok: true

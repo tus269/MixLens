@@ -1,0 +1,20 @@
+# Split configuration (SRS FR-DATA-4; plan 2026-12-03-data-pipeline).
+# The values below are the DEFAULTS of D1–D7, approved by the author on 2026-12-05. Run `prepare_data.py split --dry-run`,
+# decide, record a clarification in knowledge/_meta/log.md, and only then run the real split.
+seed: 2027
+test_size: 1200          # D3
+dev_size: 1500           # D3
+bin_shares:              # D1: same shares for dev and test
+  "0": 0.25
+  "0-10": 0.25
+  "10-20": 0.20
+  "20-30": 0.15
+  ">30": 0.15
+domain_allocation: equal # D2
+self_collected_train_cmi0_ratio: 1.0   # D4
+min_high_test: 300       # FR-DATA-4: below this, merge the two highest bins
+force_dev: results/pilot/llm_pilot_ids.txt            # pilot LLM → dev
+not_test: annotation/lid_gold_ids.txt                 # LID gold set → train/dev
+prefer_eval: annotation/sentiment_gold.jsonl          # D6: already labelled by a human
+protect_in_dedup: true   # D7
+decided: true            # decided 2026-12-05 (log: clarification D1–D7)

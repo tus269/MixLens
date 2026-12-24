@@ -1,0 +1,4720 @@
+{
+  "status": "exploratory",
+  "split": "test",
+  "post_hoc": true,
+  "n": 1200,
+  "n_boot": 1000,
+  "seed": 2027,
+  "migration": {
+    "n": 1200,
+    "n_changed_cmi": 32,
+    "n_changed_bin": 9,
+    "matrix": {
+      "0": {
+        "0": 300,
+        "0-10": 0,
+        "10-20": 0,
+        "20-30": 0,
+        ">30": 0
+      },
+      "0-10": {
+        "0": 5,
+        "0-10": 295,
+        "10-20": 0,
+        "20-30": 0,
+        ">30": 0
+      },
+      "10-20": {
+        "0": 0,
+        "0-10": 1,
+        "10-20": 239,
+        "20-30": 0,
+        ">30": 0
+      },
+      "20-30": {
+        "0": 0,
+        "0-10": 0,
+        "10-20": 0,
+        "20-30": 178,
+        ">30": 2
+      },
+      ">30": {
+        "0": 1,
+        "0-10": 0,
+        "10-20": 0,
+        "20-30": 0,
+        ">30": 179
+      }
+    }
+  },
+  "f1": {
+    "phobert": {
+      "0.1": {
+        "rconf": 0.8305756462271284,
+        "conf": 0.826192702995658,
+        "conf_len": 0.8270439553926408,
+        "conf_len_mix": 0.8266804634485969
+      },
+      "0.2": {
+        "rconf": 0.8343647785940855,
+        "conf": 0.8329291858037724,
+        "conf_len": 0.8283001488534345,
+        "conf_len_mix": 0.8287049865031716
+      },
+      "0.3": {
+        "rconf": 0.8285103853942962,
+        "conf": 0.8288473707780466,
+        "conf_len": 0.8279634189876988,
+        "conf_len_mix": 0.828799396161866
+      }
+    },
+    "xlmr": {
+      "0.1": {
+        "rconf": 0.8291617353791372,
+        "conf": 0.8250827609372773,
+        "conf_len": 0.8254494499133349,
+        "conf_len_mix": 0.8243311298831023
+      },
+      "0.2": {
+        "rconf": 0.8276798416511214,
+        "conf": 0.8243781964029363,
+        "conf_len": 0.823443223605454,
+        "conf_len_mix": 0.8256443246573789
+      },
+      "0.3": {
+        "rconf": 0.8237288216621214,
+        "conf": 0.823597610653341,
+        "conf_len": 0.8230795515483699,
+        "conf_len_mix": 0.8225465263939596
+      }
+    }
+  },
+  "rate": {
+    "phobert": {
+      "0.1": {
+        "rconf": 0.08666666666666667,
+        "conf": 0.09083333333333332,
+        "conf_len": 0.08750000000000001,
+        "conf_len_mix": 0.08805555555555555
+      },
+      "0.2": {
+        "rconf": 0.18888888888888888,
+        "conf": 0.19138888888888891,
+        "conf_len": 0.19055555555555556,
+        "conf_len_mix": 0.1886111111111111
+      },
+      "0.3": {
+        "rconf": 0.2808333333333333,
+        "conf": 0.2822222222222222,
+        "conf_len": 0.28055555555555556,
+        "conf_len_mix": 0.28111111111111114
+      }
+    },
+    "xlmr": {
+      "0.1": {
+        "rconf": 0.09555555555555556,
+        "conf": 0.09944444444444445,
+        "conf_len": 0.09833333333333333,
+        "conf_len_mix": 0.09333333333333334
+      },
+      "0.2": {
+        "rconf": 0.19055555555555556,
+        "conf": 0.19583333333333333,
+        "conf_len": 0.1938888888888889,
+        "conf_len_mix": 0.19777777777777775
+      },
+      "0.3": {
+        "rconf": 0.29083333333333333,
+        "conf": 0.29083333333333333,
+        "conf_len": 0.2916666666666667,
+        "conf_len_mix": 0.2922222222222222
+      }
+    }
+  },
+  "mixing_given_length": [
+    {
+      "model": "phobert",
+      "budget": 0.1,
+      "delta_f1": -0.00036349194404379964,
+      "ci95": [
+        -0.002794608993340885,
+        0.0020321135000454823
+      ],
+      "p_one_sided": 0.6213786213786214,
+      "p_holm": 1.0
+    },
+    {
+      "model": "phobert",
+      "budget": 0.2,
+      "delta_f1": 0.00040483764973697767,
+      "ci95": [
+        -0.0014368007195276877,
+        0.002406146106637711
+      ],
+      "p_one_sided": 0.3596403596403596,
+      "p_holm": 1.0
+    },
+    {
+      "model": "phobert",
+      "budget": 0.3,
+      "delta_f1": 0.0008359771741672425,
+      "ci95": [
+        -0.0007671321983407021,
+        0.0026137091151615796
+      ],
+      "p_one_sided": 0.17882117882117882,
+      "p_holm": 0.8941058941058941
+    },
+    {
+      "model": "xlmr",
+      "budget": 0.1,
+      "delta_f1": -0.0011183200302326002,
+      "ci95": [
+        -0.005472602914951193,
+        0.003511603205686567
+      ],
+      "p_one_sided": 0.6863136863136863,
+      "p_holm": 1.0
+    },
+    {
+      "model": "xlmr",
+      "budget": 0.2,
+      "delta_f1": 0.0022011010519249474,
+      "ci95": [
+        -0.0013277258429648952,
+        0.005819771406709213
+      ],
+      "p_one_sided": 0.11688311688311688,
+      "p_holm": 0.7012987012987013
+    },
+    {
+      "model": "xlmr",
+      "budget": 0.3,
+      "delta_f1": -0.0005330251544101161,
+      "ci95": [
+        -0.002792054242833867,
+        0.0017490595021125506
+      ],
+      "p_one_sided": 0.6923076923076923,
+      "p_holm": 1.0
+    }
+  ],
+  "mixing_given_length_exact": [
+    {
+      "model": "phobert",
+      "budget": 0.1,
+      "delta_f1": 0.0010299601105057492,
+      "ci95": [
+        -0.0017753862486854241,
+        0.0039530967935573385
+      ]
+    },
+    {
+      "model": "phobert",
+      "budget": 0.2,
+      "delta_f1": 0.001680213206434004,
+      "ci95": [
+        -0.0004306994224094381,
+        0.003837906755260686
+      ]
+    },
+    {
+      "model": "phobert",
+      "budget": 0.3,
+      "delta_f1": 0.0007809195497853935,
+      "ci95": [
+        -0.0011481394609533133,
+        0.002747090449887401
+      ]
+    },
+    {
+      "model": "xlmr",
+      "budget": 0.1,
+      "delta_f1": 0.0004905162119668294,
+      "ci95": [
+        -0.003935251932400527,
+        0.005106305702049251
+      ]
+    },
+    {
+      "model": "xlmr",
+      "budget": 0.2,
+      "delta_f1": 0.0029579102276872846,
+      "ci95": [
+        -0.00024036406727718135,
+        0.006562778464553829
+      ]
+    },
+    {
+      "model": "xlmr",
+      "budget": 0.3,
+      "delta_f1": -0.0013687486149735288,
+      "ci95": [
+        -0.0044078707206747485,
+        0.001253702407808698
+      ]
+    }
+  ],
+  "rfull_minus_rconf": [
+    {
+      "model": "phobert",
+      "budget": 0.1,
+      "delta_f1": -0.0038951827785315882,
+      "ci95": [
+        -0.010909009411773184,
+        0.002541319675463299
+      ]
+    },
+    {
+      "model": "phobert",
+      "budget": 0.2,
+      "delta_f1": -0.005659792090914014,
+      "ci95": [
+        -0.01003909161216051,
+        -0.0018737390521105608
+      ]
+    },
+    {
+      "model": "phobert",
+      "budget": 0.3,
+      "delta_f1": 0.0002890107675697455,
+      "ci95": [
+        -0.002359943182037309,
+        0.002865534516282291
+      ]
+    },
+    {
+      "model": "xlmr",
+      "budget": 0.1,
+      "delta_f1": -0.004830605496034941,
+      "ci95": [
+        -0.009576688585882136,
+        0.00018296567125976215
+      ]
+    },
+    {
+      "model": "xlmr",
+      "budget": 0.2,
+      "delta_f1": -0.002035516993742418,
+      "ci95": [
+        -0.005378556359742209,
+        0.0015016843144029296
+      ]
+    },
+    {
+      "model": "xlmr",
+      "budget": 0.3,
+      "delta_f1": -0.0011822952681615668,
+      "ci95": [
+        -0.0035516278995543203,
+        0.0010238800944503506
+      ]
+    }
+  ],
+  "verdict_clean": "the test result persists",
+  "rescue_harm": {
+    "n": 1200,
+    "counts": {
+      "thr": {
+        "phobert": {
+          "0.1": {
+            "rconf": {
+              "per_seed": [
+                {
+                  "seed": 13,
+                  "n_sent": 87,
+                  "all": {
+                    "rescue": 31,
+                    "harm": 10,
+                    "net": 21
+                  },
+                  "ecommerce": {
+                    "rescue": 4,
+                    "harm": 0,
+                    "net": 4
+                  },
+                  "education": {
+                    "rescue": 2,
+                    "harm": 0,
+                    "net": 2
+                  },
+                  "social": {
+                    "rescue": 25,
+                    "harm": 10,
+                    "net": 15
+                  },
+                  "gold_negative": {
+                    "rescue": 9,
+                    "harm": 1,
+                    "net": 8
+                  },
+                  "gold_neutral": {
+                    "rescue": 15,
+                    "harm": 8,
+                    "net": 7
+                  },
+                  "gold_positive": {
+                    "rescue": 7,
+                    "harm": 1,
+                    "net": 6
+                  }
+                },
+                {
+                  "seed": 42,
+                  "n_sent": 111,
+                  "all": {
+                    "rescue": 30,
+                    "harm": 20,
+                    "net": 10
+                  },
+                  "ecommerce": {
+                    "rescue": 4,
+                    "harm": 1,
+                    "net": 3
+                  },
+                  "education": {
+                    "rescue": 6,
+                    "harm": 1,
+                    "net": 5
+                  },
+                  "social": {
+                    "rescue": 20,
+                    "harm": 18,
+                    "net": 2
+                  },
+                  "gold_negative": {
+                    "rescue": 5,
+                    "harm": 7,
+                    "net": -2
+                  },
+                  "gold_neutral": {
+                    "rescue": 16,
+                    "harm": 9,
+                    "net": 7
+                  },
+                  "gold_positive": {
+                    "rescue": 9,
+                    "harm": 4,
+                    "net": 5
+                  }
+                },
+                {
+                  "seed": 2027,
+                  "n_sent": 114,
+                  "all": {
+                    "rescue": 33,
+                    "harm": 17,
+                    "net": 16
+                  },
+                  "ecommerce": {
+                    "rescue": 2,
+                    "harm": 1,
+                    "net": 1
+                  },
+                  "education": {
+                    "rescue": 3,
+                    "harm": 2,
+                    "net": 1
+                  },
+                  "social": {
+                    "rescue": 28,
+                    "harm": 14,
+                    "net": 14
+                  },
+                  "gold_negative": {
+                    "rescue": 7,
+                    "harm": 6,
+                    "net": 1
+                  },
+                  "gold_neutral": {
+                    "rescue": 22,
+                    "harm": 8,
+                    "net": 14
+                  },
+                  "gold_positive": {
+                    "rescue": 4,
+                    "harm": 3,
+                    "net": 1
+                  }
+                }
+              ]
+            },
+            "conf_len": {
+              "per_seed": [
+                {
+                  "seed": 13,
+                  "n_sent": 101,
+                  "all": {
+                    "rescue": 30,
+                    "harm": 20,
+                    "net": 10
+                  },
+                  "ecommerce": {
+                    "rescue": 1,
+                    "harm": 0,
+                    "net": 1
+                  },
+                  "education": {
+                    "rescue": 1,
+                    "harm": 4,
+                    "net": -3
+                  },
+                  "social": {
+                    "rescue": 28,
+                    "harm": 16,
+                    "net": 12
+                  },
+                  "gold_negative": {
+                    "rescue": 9,
+                    "harm": 4,
+                    "net": 5
+                  },
+                  "gold_neutral": {
+                    "rescue": 13,
+                    "harm": 11,
+                    "net": 2
+                  },
+                  "gold_positive": {
+                    "rescue": 8,
+                    "harm": 5,
+                    "net": 3
+                  }
+                },
+                {
+                  "seed": 42,
+                  "n_sent": 113,
+                  "all": {
+                    "rescue": 30,
+                    "harm": 18,
+                    "net": 12
+                  },
+                  "ecommerce": {
+                    "rescue": 2,
+                    "harm": 0,
+                    "net": 2
+                  },
+                  "education": {
+                    "rescue": 6,
+                    "harm": 1,
+                    "net": 5
+                  },
+                  "social": {
+                    "rescue": 22,
+                    "harm": 17,
+                    "net": 5
+                  },
+                  "gold_negative": {
+                    "rescue": 8,
+                    "harm": 6,
+                    "net": 2
+                  },
+                  "gold_neutral": {
+                    "rescue": 13,
+                    "harm": 8,
+                    "net": 5
+                  },
+                  "gold_positive": {
+                    "rescue": 9,
+                    "harm": 4,
+                    "net": 5
+                  }
+                },
+                {
+                  "seed": 2027,
+                  "n_sent": 101,
+                  "all": {
+                    "rescue": 30,
+                    "harm": 15,
+                    "net": 15
+                  },
+                  "ecommerce": {
+                    "rescue": 1,
+                    "harm": 0,
+                    "net": 1
+                  },
+                  "education": {
+                    "rescue": 3,
+                    "harm": 2,
+                    "net": 1
+                  },
+                  "social": {
+                    "rescue": 26,
+                    "harm": 13,
+                    "net": 13
+                  },
+                  "gold_negative": {
+                    "rescue": 7,
+                    "harm": 2,
+                    "net": 5
+                  },
+                  "gold_neutral": {
+                    "rescue": 19,
+                    "harm": 10,
+                    "net": 9
+                  },
+                  "gold_positive": {
+                    "rescue": 4,
+                    "harm": 3,
+                    "net": 1
+                  }
+                }
+              ]
+            },
+            "conf_len_mix": {
+              "per_seed": [
+                {
+                  "seed": 13,
+                  "n_sent": 98,
+                  "all": {
+                    "rescue": 29,
+                    "harm": 20,
+                    "net": 9
+                  },
+                  "ecommerce": {
+                    "rescue": 1,
+                    "harm": 0,
+                    "net": 1
+                  },
+                  "education": {
+                    "rescue": 1,
+                    "harm": 4,
+                    "net": -3
+                  },
+                  "social": {
+                    "rescue": 27,
+                    "harm": 16,
+                    "net": 11
+                  },
+                  "gold_negative": {
+                    "rescue": 9,
+                    "harm": 4,
+                    "net": 5
+                  },
+                  "gold_neutral": {
+                    "rescue": 13,
+                    "harm": 11,
+                    "net": 2
+                  },
+                  "gold_positive": {
+                    "rescue": 7,
+                    "harm": 5,
+                    "net": 2
+                  }
+                },
+                {
+                  "seed": 42,
+                  "n_sent": 114,
+                  "all": {
+                    "rescue": 30,
+                    "harm": 19,
+                    "net": 11
+                  },
+                  "ecommerce": {
+                    "rescue": 2,
+                    "harm": 0,
+                    "net": 2
+                  },
+                  "education": {
+                    "rescue": 5,
+                    "harm": 1,
+                    "net": 4
+                  },
+                  "social": {
+                    "rescue": 23,
+                    "harm": 18,
+                    "net": 5
+                  },
+                  "gold_negative": {
+                    "rescue": 8,
+                    "harm": 6,
+                    "net": 2
+                  },
+                  "gold_neutral": {
+                    "rescue": 13,
+                    "harm": 9,
+                    "net": 4
+                  },
+                  "gold_positive": {
+                    "rescue": 9,
+                    "harm": 4,
+                    "net": 5
+                  }
+                },
+                {
+                  "seed": 2027,
+                  "n_sent": 106,
+                  "all": {
+                    "rescue": 30,
+                    "harm": 15,
+                    "net": 15
+                  },
+                  "ecommerce": {
+                    "rescue": 1,
+                    "harm": 0,
+                    "net": 1
+                  },
+                  "education": {
+                    "rescue": 3,
+                    "harm": 2,
+                    "net": 1
+                  },
+                  "social": {
+                    "rescue": 26,
+                    "harm": 13,
+                    "net": 13
+                  },
+                  "gold_negative": {
+                    "rescue": 6,
+                    "harm": 2,
+                    "net": 4
+                  },
+                  "gold_neutral": {
+                    "rescue": 18,
+                    "harm": 10,
+                    "net": 8
+                  },
+                  "gold_positive": {
+                    "rescue": 6,
+                    "harm": 3,
+                    "net": 3
+                  }
+                }
+              ]
+            }
+          },
+          "0.2": {
+            "rconf": {
+              "per_seed": [
+                {
+                  "seed": 13,
+                  "n_sent": 217,
+                  "all": {
+                    "rescue": 62,
+                    "harm": 36,
+                    "net": 26
+                  },
+                  "ecommerce": {
+                    "rescue": 5,
+                    "harm": 2,
+                    "net": 3
+                  },
+                  "education": {
+                    "rescue": 4,
+                    "harm": 5,
+                    "net": -1
+                  },
+                  "social": {
+                    "rescue": 53,
+                    "harm": 29,
+                    "net": 24
+                  },
+                  "gold_negative": {
+                    "rescue": 17,
+                    "harm": 9,
+                    "net": 8
+                  },
+                  "gold_neutral": {
+                    "rescue": 33,
+                    "harm": 21,
+                    "net": 12
+                  },
+                  "gold_positive": {
+                    "rescue": 12,
+                    "harm": 6,
+                    "net": 6
+                  }
+                },
+                {
+                  "seed": 42,
+                  "n_sent": 231,
+                  "all": {
+                    "rescue": 56,
+                    "harm": 44,
+                    "net": 12
+                  },
+                  "ecommerce": {
+                    "rescue": 6,
+                    "harm": 4,
+                    "net": 2
+                  },
+                  "education": {
+                    "rescue": 10,
+                    "harm": 6,
+                    "net": 4
+                  },
+                  "social": {
+                    "rescue": 40,
+                    "harm": 34,
+                    "net": 6
+                  },
+                  "gold_negative": {
+                    "rescue": 13,
+                    "harm": 16,
+                    "net": -3
+                  },
+                  "gold_neutral": {
+                    "rescue": 30,
+                    "harm": 22,
+                    "net": 8
+                  },
+                  "gold_positive": {
+                    "rescue": 13,
+                    "harm": 6,
+                    "net": 7
+                  }
+                },
+                {
+                  "seed": 2027,
+                  "n_sent": 232,
+                  "all": {
+                    "rescue": 55,
+                    "harm": 34,
+                    "net": 21
+                  },
+                  "ecommerce": {
+                    "rescue": 3,
+                    "harm": 2,
+                    "net": 1
+                  },
+                  "education": {
+                    "rescue": 4,
+                    "harm": 6,
+                    "net": -2
+                  },
+                  "social": {
+                    "rescue": 48,
+                    "harm": 26,
+                    "net": 22
+                  },
+                  "gold_negative": {
+                    "rescue": 12,
+                    "harm": 11,
+                    "net": 1
+                  },
+                  "gold_neutral": {
+                    "rescue": 34,
+                    "harm": 17,
+                    "net": 17
+                  },
+                  "gold_positive": {
+                    "rescue": 9,
+                    "harm": 6,
+                    "net": 3
+                  }
+                }
+              ]
+            },
+            "conf_len": {
+              "per_seed": [
+                {
+                  "seed": 13,
+                  "n_sent": 215,
+                  "all": {
+                    "rescue": 54,
+                    "harm": 38,
+                    "net": 16
+                  },
+                  "ecommerce": {
+                    "rescue": 3,
+                    "harm": 2,
+                    "net": 1
+                  },
+                  "education": {
+                    "rescue": 4,
+                    "harm": 5,
+                    "net": -1
+                  },
+                  "social": {
+                    "rescue": 47,
+                    "harm": 31,
+                    "net": 16
+                  },
+                  "gold_negative": {
+                    "rescue": 13,
+                    "harm": 10,
+                    "net": 3
+                  },
+                  "gold_neutral": {
+                    "rescue": 30,
+                    "harm": 22,
+                    "net": 8
+                  },
+                  "gold_positive": {
+                    "rescue": 11,
+                    "harm": 6,
+                    "net": 5
+                  }
+                },
+                {
+                  "seed": 42,
+                  "n_sent": 241,
+                  "all": {
+                    "rescue": 55,
+                    "harm": 45,
+                    "net": 10
+                  },
+                  "ecommerce": {
+                    "rescue": 4,
+                    "harm": 3,
+                    "net": 1
+                  },
+                  "education": {
+                    "rescue": 10,
+                    "harm": 6,
+                    "net": 4
+                  },
+                  "social": {
+                    "rescue": 41,
+                    "harm": 36,
+                    "net": 5
+                  },
+                  "gold_negative": {
+                    "rescue": 14,
+                    "harm": 14,
+                    "net": 0
+                  },
+                  "gold_neutral": {
+                    "rescue": 28,
+                    "harm": 25,
+                    "net": 3
+                  },
+                  "gold_positive": {
+                    "rescue": 13,
+                    "harm": 6,
+                    "net": 7
+                  }
+                },
+                {
+                  "seed": 2027,
+                  "n_sent": 230,
+                  "all": {
+                    "rescue": 50,
+                    "harm": 36,
+                    "net": 14
+                  },
+                  "ecommerce": {
+                    "rescue": 2,
+                    "harm": 1,
+                    "net": 1
+                  },
+                  "education": {
+                    "rescue": 4,
+                    "harm": 6,
+                    "net": -2
+                  },
+                  "social": {
+                    "rescue": 44,
+                    "harm": 29,
+                    "net": 15
+                  },
+                  "gold_negative": {
+                    "rescue": 12,
+                    "harm": 10,
+                    "net": 2
+                  },
+                  "gold_neutral": {
+                    "rescue": 31,
+                    "harm": 21,
+                    "net": 10
+                  },
+                  "gold_positive": {
+                    "rescue": 7,
+                    "harm": 5,
+                    "net": 2
+                  }
+                }
+              ]
+            },
+            "conf_len_mix": {
+              "per_seed": [
+                {
+                  "seed": 13,
+                  "n_sent": 217,
+                  "all": {
+                    "rescue": 56,
+                    "harm": 38,
+                    "net": 18
+                  },
+                  "ecommerce": {
+                    "rescue": 3,
+                    "harm": 2,
+                    "net": 1
+                  },
+                  "education": {
+                    "rescue": 4,
+                    "harm": 5,
+                    "net": -1
+                  },
+                  "social": {
+                    "rescue": 49,
+                    "harm": 31,
+                    "net": 18
+                  },
+                  "gold_negative": {
+                    "rescue": 14,
+                    "harm": 10,
+                    "net": 4
+                  },
+                  "gold_neutral": {
+                    "rescue": 31,
+                    "harm": 22,
+                    "net": 9
+                  },
+                  "gold_positive": {
+                    "rescue": 11,
+                    "harm": 6,
+                    "net": 5
+                  }
+                },
+                {
+                  "seed": 42,
+                  "n_sent": 231,
+                  "all": {
+                    "rescue": 55,
+                    "harm": 44,
+                    "net": 11
+                  },
+                  "ecommerce": {
+                    "rescue": 4,
+                    "harm": 3,
+                    "net": 1
+                  },
+                  "education": {
+                    "rescue": 10,
+                    "harm": 5,
+                    "net": 5
+                  },
+                  "social": {
+                    "rescue": 41,
+                    "harm": 36,
+                    "net": 5
+                  },
+                  "gold_negative": {
+                    "rescue": 14,
+                    "harm": 13,
+                    "net": 1
+                  },
+                  "gold_neutral": {
+                    "rescue": 29,
+                    "harm": 25,
+                    "net": 4
+                  },
+                  "gold_positive": {
+                    "rescue": 12,
+                    "harm": 6,
+                    "net": 6
+                  }
+                },
+                {
+                  "seed": 2027,
+                  "n_sent": 234,
+                  "all": {
+                    "rescue": 50,
+                    "harm": 36,
+                    "net": 14
+                  },
+                  "ecommerce": {
+                    "rescue": 2,
+                    "harm": 1,
+                    "net": 1
+                  },
+                  "education": {
+                    "rescue": 4,
+                    "harm": 6,
+                    "net": -2
+                  },
+                  "social": {
+                    "rescue": 44,
+                    "harm": 29,
+                    "net": 15
+                  },
+                  "gold_negative": {
+                    "rescue": 12,
+                    "harm": 10,
+                    "net": 2
+                  },
+                  "gold_neutral": {
+                    "rescue": 31,
+                    "harm": 21,
+                    "net": 10
+                  },
+                  "gold_positive": {
+                    "rescue": 7,
+                    "harm": 5,
+                    "net": 2
+                  }
+                }
+              ]
+            }
+          },
+          "0.3": {
+            "rconf": {
+              "per_seed": [
+                {
+                  "seed": 13,
+                  "n_sent": 334,
+                  "all": {
+                    "rescue": 75,
+                    "harm": 57,
+                    "net": 18
+                  },
+                  "ecommerce": {
+                    "rescue": 6,
+                    "harm": 3,
+                    "net": 3
+                  },
+                  "education": {
+                    "rescue": 7,
+                    "harm": 7,
+                    "net": 0
+                  },
+                  "social": {
+                    "rescue": 62,
+                    "harm": 47,
+                    "net": 15
+                  },
+                  "gold_negative": {
+                    "rescue": 19,
+                    "harm": 14,
+                    "net": 5
+                  },
+                  "gold_neutral": {
+                    "rescue": 43,
+                    "harm": 35,
+                    "net": 8
+                  },
+                  "gold_positive": {
+                    "rescue": 13,
+                    "harm": 8,
+                    "net": 5
+                  }
+                },
+                {
+                  "seed": 42,
+                  "n_sent": 341,
+                  "all": {
+                    "rescue": 73,
+                    "harm": 65,
+                    "net": 8
+                  },
+                  "ecommerce": {
+                    "rescue": 6,
+                    "harm": 6,
+                    "net": 0
+                  },
+                  "education": {
+                    "rescue": 11,
+                    "harm": 10,
+                    "net": 1
+                  },
+                  "social": {
+                    "rescue": 56,
+                    "harm": 49,
+                    "net": 7
+                  },
+                  "gold_negative": {
+                    "rescue": 18,
+                    "harm": 23,
+                    "net": -5
+                  },
+                  "gold_neutral": {
+                    "rescue": 39,
+                    "harm": 33,
+                    "net": 6
+                  },
+                  "gold_positive": {
+                    "rescue": 16,
+                    "harm": 9,
+                    "net": 7
+                  }
+                },
+                {
+                  "seed": 2027,
+                  "n_sent": 336,
+                  "all": {
+                    "rescue": 66,
+                    "harm": 51,
+                    "net": 15
+                  },
+                  "ecommerce": {
+                    "rescue": 5,
+                    "harm": 3,
+                    "net": 2
+                  },
+                  "education": {
+                    "rescue": 4,
+                    "harm": 7,
+                    "net": -3
+                  },
+                  "social": {
+                    "rescue": 57,
+                    "harm": 41,
+                    "net": 16
+                  },
+                  "gold_negative": {
+                    "rescue": 17,
+                    "harm": 14,
+                    "net": 3
+                  },
+                  "gold_neutral": {
+                    "rescue": 39,
+                    "harm": 29,
+                    "net": 10
+                  },
+                  "gold_positive": {
+                    "rescue": 10,
+                    "harm": 8,
+                    "net": 2
+                  }
+                }
+              ]
+            },
+            "conf_len": {
+              "per_seed": [
+                {
+                  "seed": 13,
+                  "n_sent": 333,
+                  "all": {
+                    "rescue": 75,
+                    "harm": 54,
+                    "net": 21
+                  },
+                  "ecommerce": {
+                    "rescue": 6,
+                    "harm": 3,
+                    "net": 3
+                  },
+                  "education": {
+                    "rescue": 6,
+                    "harm": 7,
+                    "net": -1
+                  },
+                  "social": {
+                    "rescue": 63,
+                    "harm": 44,
+                    "net": 19
+                  },
+                  "gold_negative": {
+                    "rescue": 19,
+                    "harm": 14,
+                    "net": 5
+                  },
+                  "gold_neutral": {
+                    "rescue": 43,
+                    "harm": 32,
+                    "net": 11
+                  },
+                  "gold_positive": {
+                    "rescue": 13,
+                    "harm": 8,
+                    "net": 5
+                  }
+                },
+                {
+                  "seed": 42,
+                  "n_sent": 338,
+                  "all": {
+                    "rescue": 73,
+                    "harm": 66,
+                    "net": 7
+                  },
+                  "ecommerce": {
+                    "rescue": 6,
+                    "harm": 5,
+                    "net": 1
+                  },
+                  "education": {
+                    "rescue": 11,
+                    "harm": 11,
+                    "net": 0
+                  },
+                  "social": {
+                    "rescue": 56,
+                    "harm": 50,
+                    "net": 6
+                  },
+                  "gold_negative": {
+                    "rescue": 19,
+                    "harm": 23,
+                    "net": -4
+                  },
+                  "gold_neutral": {
+                    "rescue": 38,
+                    "harm": 34,
+                    "net": 4
+                  },
+                  "gold_positive": {
+                    "rescue": 16,
+                    "harm": 9,
+                    "net": 7
+                  }
+                },
+                {
+                  "seed": 2027,
+                  "n_sent": 339,
+                  "all": {
+                    "rescue": 64,
+                    "harm": 53,
+                    "net": 11
+                  },
+                  "ecommerce": {
+                    "rescue": 4,
+                    "harm": 3,
+                    "net": 1
+                  },
+                  "education": {
+                    "rescue": 4,
+                    "harm": 7,
+                    "net": -3
+                  },
+                  "social": {
+                    "rescue": 56,
+                    "harm": 43,
+                    "net": 13
+                  },
+                  "gold_negative": {
+                    "rescue": 16,
+                    "harm": 15,
+                    "net": 1
+                  },
+                  "gold_neutral": {
+                    "rescue": 38,
+                    "harm": 30,
+                    "net": 8
+                  },
+                  "gold_positive": {
+                    "rescue": 10,
+                    "harm": 8,
+                    "net": 2
+                  }
+                }
+              ]
+            },
+            "conf_len_mix": {
+              "per_seed": [
+                {
+                  "seed": 13,
+                  "n_sent": 339,
+                  "all": {
+                    "rescue": 75,
+                    "harm": 56,
+                    "net": 19
+                  },
+                  "ecommerce": {
+                    "rescue": 6,
+                    "harm": 3,
+                    "net": 3
+                  },
+                  "education": {
+                    "rescue": 6,
+                    "harm": 7,
+                    "net": -1
+                  },
+                  "social": {
+                    "rescue": 63,
+                    "harm": 46,
+                    "net": 17
+                  },
+                  "gold_negative": {
+                    "rescue": 19,
+                    "harm": 14,
+                    "net": 5
+                  },
+                  "gold_neutral": {
+                    "rescue": 43,
+                    "harm": 34,
+                    "net": 9
+                  },
+                  "gold_positive": {
+                    "rescue": 13,
+                    "harm": 8,
+                    "net": 5
+                  }
+                },
+                {
+                  "seed": 42,
+                  "n_sent": 343,
+                  "all": {
+                    "rescue": 74,
+                    "harm": 65,
+                    "net": 9
+                  },
+                  "ecommerce": {
+                    "rescue": 6,
+                    "harm": 5,
+                    "net": 1
+                  },
+                  "education": {
+                    "rescue": 11,
+                    "harm": 11,
+                    "net": 0
+                  },
+                  "social": {
+                    "rescue": 57,
+                    "harm": 49,
+                    "net": 8
+                  },
+                  "gold_negative": {
+                    "rescue": 19,
+                    "harm": 23,
+                    "net": -4
+                  },
+                  "gold_neutral": {
+                    "rescue": 39,
+                    "harm": 33,
+                    "net": 6
+                  },
+                  "gold_positive": {
+                    "rescue": 16,
+                    "harm": 9,
+                    "net": 7
+                  }
+                },
+                {
+                  "seed": 2027,
+                  "n_sent": 341,
+                  "all": {
+                    "rescue": 64,
+                    "harm": 51,
+                    "net": 13
+                  },
+                  "ecommerce": {
+                    "rescue": 4,
+                    "harm": 3,
+                    "net": 1
+                  },
+                  "education": {
+                    "rescue": 4,
+                    "harm": 7,
+                    "net": -3
+                  },
+                  "social": {
+                    "rescue": 56,
+                    "harm": 41,
+                    "net": 15
+                  },
+                  "gold_negative": {
+                    "rescue": 16,
+                    "harm": 13,
+                    "net": 3
+                  },
+                  "gold_neutral": {
+                    "rescue": 38,
+                    "harm": 30,
+                    "net": 8
+                  },
+                  "gold_positive": {
+                    "rescue": 10,
+                    "harm": 8,
+                    "net": 2
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "xlmr": {
+          "0.1": {
+            "rconf": {
+              "per_seed": [
+                {
+                  "seed": 13,
+                  "n_sent": 122,
+                  "all": {
+                    "rescue": 31,
+                    "harm": 23,
+                    "net": 8
+                  },
+                  "ecommerce": {
+                    "rescue": 2,
+                    "harm": 0,
+                    "net": 2
+                  },
+                  "education": {
+                    "rescue": 4,
+                    "harm": 3,
+                    "net": 1
+                  },
+                  "social": {
+                    "rescue": 25,
+                    "harm": 20,
+                    "net": 5
+                  },
+                  "gold_negative": {
+                    "rescue": 8,
+                    "harm": 9,
+                    "net": -1
+                  },
+                  "gold_neutral": {
+                    "rescue": 15,
+                    "harm": 11,
+                    "net": 4
+                  },
+                  "gold_positive": {
+                    "rescue": 8,
+                    "harm": 3,
+                    "net": 5
+                  }
+                },
+                {
+                  "seed": 42,
+                  "n_sent": 107,
+                  "all": {
+                    "rescue": 42,
+                    "harm": 13,
+                    "net": 29
+                  },
+                  "ecommerce": {
+                    "rescue": 3,
+                    "harm": 1,
+                    "net": 2
+                  },
+                  "education": {
+                    "rescue": 2,
+                    "harm": 0,
+                    "net": 2
+                  },
+                  "social": {
+                    "rescue": 37,
+                    "harm": 12,
+                    "net": 25
+                  },
+                  "gold_negative": {
+                    "rescue": 13,
+                    "harm": 5,
+                    "net": 8
+                  },
+                  "gold_neutral": {
+                    "rescue": 21,
+                    "harm": 6,
+                    "net": 15
+                  },
+                  "gold_positive": {
+                    "rescue": 8,
+                    "harm": 2,
+                    "net": 6
+                  }
+                },
+                {
+                  "seed": 2027,
+                  "n_sent": 115,
+                  "all": {
+                    "rescue": 39,
+                    "harm": 13,
+                    "net": 26
+                  },
+                  "ecommerce": {
+                    "rescue": 2,
+                    "harm": 1,
+                    "net": 1
+                  },
+                  "education": {
+                    "rescue": 5,
+                    "harm": 0,
+                    "net": 5
+                  },
+                  "social": {
+                    "rescue": 32,
+                    "harm": 12,
+                    "net": 20
+                  },
+                  "gold_negative": {
+                    "rescue": 11,
+                    "harm": 3,
+                    "net": 8
+                  },
+                  "gold_neutral": {
+                    "rescue": 19,
+                    "harm": 9,
+                    "net": 10
+                  },
+                  "gold_positive": {
+                    "rescue": 9,
+                    "harm": 1,
+                    "net": 8
+                  }
+                }
+              ]
+            },
+            "conf_len": {
+              "per_seed": [
+                {
+                  "seed": 13,
+                  "n_sent": 128,
+                  "all": {
+                    "rescue": 36,
+                    "harm": 24,
+                    "net": 12
+                  },
+                  "ecommerce": {
+                    "rescue": 2,
+                    "harm": 0,
+                    "net": 2
+                  },
+                  "education": {
+                    "rescue": 4,
+                    "harm": 2,
+                    "net": 2
+                  },
+                  "social": {
+                    "rescue": 30,
+                    "harm": 22,
+                    "net": 8
+                  },
+                  "gold_negative": {
+                    "rescue": 9,
+                    "harm": 9,
+                    "net": 0
+                  },
+                  "gold_neutral": {
+                    "rescue": 19,
+                    "harm": 11,
+                    "net": 8
+                  },
+                  "gold_positive": {
+                    "rescue": 8,
+                    "harm": 4,
+                    "net": 4
+                  }
+                },
+                {
+                  "seed": 42,
+                  "n_sent": 114,
+                  "all": {
+                    "rescue": 43,
+                    "harm": 18,
+                    "net": 25
+                  },
+                  "ecommerce": {
+                    "rescue": 3,
+                    "harm": 1,
+                    "net": 2
+                  },
+                  "education": {
+                    "rescue": 2,
+                    "harm": 0,
+                    "net": 2
+                  },
+                  "social": {
+                    "rescue": 38,
+                    "harm": 17,
+                    "net": 21
+                  },
+                  "gold_negative": {
+                    "rescue": 13,
+                    "harm": 5,
+                    "net": 8
+                  },
+                  "gold_neutral": {
+                    "rescue": 22,
+                    "harm": 11,
+                    "net": 11
+                  },
+                  "gold_positive": {
+                    "rescue": 8,
+                    "harm": 2,
+                    "net": 6
+                  }
+                },
+                {
+                  "seed": 2027,
+                  "n_sent": 112,
+                  "all": {
+                    "rescue": 31,
+                    "harm": 17,
+                    "net": 14
+                  },
+                  "ecommerce": {
+                    "rescue": 2,
+                    "harm": 2,
+                    "net": 0
+                  },
+                  "education": {
+                    "rescue": 3,
+                    "harm": 1,
+                    "net": 2
+                  },
+                  "social": {
+                    "rescue": 26,
+                    "harm": 14,
+                    "net": 12
+                  },
+                  "gold_negative": {
+                    "rescue": 11,
+                    "harm": 6,
+                    "net": 5
+                  },
+                  "gold_neutral": {
+                    "rescue": 12,
+                    "harm": 10,
+                    "net": 2
+                  },
+                  "gold_positive": {
+                    "rescue": 8,
+                    "harm": 1,
+                    "net": 7
+                  }
+                }
+              ]
+            },
+            "conf_len_mix": {
+              "per_seed": [
+                {
+                  "seed": 13,
+                  "n_sent": 126,
+                  "all": {
+                    "rescue": 34,
+                    "harm": 21,
+                    "net": 13
+                  },
+                  "ecommerce": {
+                    "rescue": 1,
+                    "harm": 0,
+                    "net": 1
+                  },
+                  "education": {
+                    "rescue": 6,
+                    "harm": 2,
+                    "net": 4
+                  },
+                  "social": {
+                    "rescue": 27,
+                    "harm": 19,
+                    "net": 8
+                  },
+                  "gold_negative": {
+                    "rescue": 9,
+                    "harm": 7,
+                    "net": 2
+                  },
+                  "gold_neutral": {
+                    "rescue": 17,
+                    "harm": 10,
+                    "net": 7
+                  },
+                  "gold_positive": {
+                    "rescue": 8,
+                    "harm": 4,
+                    "net": 4
+                  }
+                },
+                {
+                  "seed": 42,
+                  "n_sent": 102,
+                  "all": {
+                    "rescue": 29,
+                    "harm": 16,
+                    "net": 13
+                  },
+                  "ecommerce": {
+                    "rescue": 2,
+                    "harm": 1,
+                    "net": 1
+                  },
+                  "education": {
+                    "rescue": 0,
+                    "harm": 0,
+                    "net": 0
+                  },
+                  "social": {
+                    "rescue": 27,
+                    "harm": 15,
+                    "net": 12
+                  },
+                  "gold_negative": {
+                    "rescue": 12,
+                    "harm": 5,
+                    "net": 7
+                  },
+                  "gold_neutral": {
+                    "rescue": 13,
+                    "harm": 9,
+                    "net": 4
+                  },
+                  "gold_positive": {
+                    "rescue": 4,
+                    "harm": 2,
+                    "net": 2
+                  }
+                },
+                {
+                  "seed": 2027,
+                  "n_sent": 100,
+                  "all": {
+                    "rescue": 30,
+                    "harm": 12,
+                    "net": 18
+                  },
+                  "ecommerce": {
+                    "rescue": 1,
+                    "harm": 1,
+                    "net": 0
+                  },
+                  "education": {
+                    "rescue": 4,
+                    "harm": 0,
+                    "net": 4
+                  },
+                  "social": {
+                    "rescue": 25,
+                    "harm": 11,
+                    "net": 14
+                  },
+                  "gold_negative": {
+                    "rescue": 10,
+                    "harm": 3,
+                    "net": 7
+                  },
+                  "gold_neutral": {
+                    "rescue": 12,
+                    "harm": 8,
+                    "net": 4
+                  },
+                  "gold_positive": {
+                    "rescue": 8,
+                    "harm": 1,
+                    "net": 7
+                  }
+                }
+              ]
+            }
+          },
+          "0.2": {
+            "rconf": {
+              "per_seed": [
+                {
+                  "seed": 13,
+                  "n_sent": 243,
+                  "all": {
+                    "rescue": 59,
+                    "harm": 47,
+                    "net": 12
+                  },
+                  "ecommerce": {
+                    "rescue": 4,
+                    "harm": 2,
+                    "net": 2
+                  },
+                  "education": {
+                    "rescue": 9,
+                    "harm": 5,
+                    "net": 4
+                  },
+                  "social": {
+                    "rescue": 46,
+                    "harm": 40,
+                    "net": 6
+                  },
+                  "gold_negative": {
+                    "rescue": 20,
+                    "harm": 17,
+                    "net": 3
+                  },
+                  "gold_neutral": {
+                    "rescue": 26,
+                    "harm": 24,
+                    "net": 2
+                  },
+                  "gold_positive": {
+                    "rescue": 13,
+                    "harm": 6,
+                    "net": 7
+                  }
+                },
+                {
+                  "seed": 42,
+                  "n_sent": 218,
+                  "all": {
+                    "rescue": 60,
+                    "harm": 40,
+                    "net": 20
+                  },
+                  "ecommerce": {
+                    "rescue": 5,
+                    "harm": 4,
+                    "net": 1
+                  },
+                  "education": {
+                    "rescue": 4,
+                    "harm": 3,
+                    "net": 1
+                  },
+                  "social": {
+                    "rescue": 51,
+                    "harm": 33,
+                    "net": 18
+                  },
+                  "gold_negative": {
+                    "rescue": 18,
+                    "harm": 11,
+                    "net": 7
+                  },
+                  "gold_neutral": {
+                    "rescue": 32,
+                    "harm": 23,
+                    "net": 9
+                  },
+                  "gold_positive": {
+                    "rescue": 10,
+                    "harm": 6,
+                    "net": 4
+                  }
+                },
+                {
+                  "seed": 2027,
+                  "n_sent": 225,
+                  "all": {
+                    "rescue": 60,
+                    "harm": 33,
+                    "net": 27
+                  },
+                  "ecommerce": {
+                    "rescue": 3,
+                    "harm": 2,
+                    "net": 1
+                  },
+                  "education": {
+                    "rescue": 8,
+                    "harm": 5,
+                    "net": 3
+                  },
+                  "social": {
+                    "rescue": 49,
+                    "harm": 26,
+                    "net": 23
+                  },
+                  "gold_negative": {
+                    "rescue": 14,
+                    "harm": 12,
+                    "net": 2
+                  },
+                  "gold_neutral": {
+                    "rescue": 30,
+                    "harm": 18,
+                    "net": 12
+                  },
+                  "gold_positive": {
+                    "rescue": 16,
+                    "harm": 3,
+                    "net": 13
+                  }
+                }
+              ]
+            },
+            "conf_len": {
+              "per_seed": [
+                {
+                  "seed": 13,
+                  "n_sent": 238,
+                  "all": {
+                    "rescue": 57,
+                    "harm": 47,
+                    "net": 10
+                  },
+                  "ecommerce": {
+                    "rescue": 4,
+                    "harm": 2,
+                    "net": 2
+                  },
+                  "education": {
+                    "rescue": 9,
+                    "harm": 5,
+                    "net": 4
+                  },
+                  "social": {
+                    "rescue": 44,
+                    "harm": 40,
+                    "net": 4
+                  },
+                  "gold_negative": {
+                    "rescue": 19,
+                    "harm": 16,
+                    "net": 3
+                  },
+                  "gold_neutral": {
+                    "rescue": 25,
+                    "harm": 25,
+                    "net": 0
+                  },
+                  "gold_positive": {
+                    "rescue": 13,
+                    "harm": 6,
+                    "net": 7
+                  }
+                },
+                {
+                  "seed": 42,
+                  "n_sent": 231,
+                  "all": {
+                    "rescue": 55,
+                    "harm": 42,
+                    "net": 13
+                  },
+                  "ecommerce": {
+                    "rescue": 4,
+                    "harm": 4,
+                    "net": 0
+                  },
+                  "education": {
+                    "rescue": 3,
+                    "harm": 3,
+                    "net": 0
+                  },
+                  "social": {
+                    "rescue": 48,
+                    "harm": 35,
+                    "net": 13
+                  },
+                  "gold_negative": {
+                    "rescue": 16,
+                    "harm": 13,
+                    "net": 3
+                  },
+                  "gold_neutral": {
+                    "rescue": 30,
+                    "harm": 23,
+                    "net": 7
+                  },
+                  "gold_positive": {
+                    "rescue": 9,
+                    "harm": 6,
+                    "net": 3
+                  }
+                },
+                {
+                  "seed": 2027,
+                  "n_sent": 229,
+                  "all": {
+                    "rescue": 57,
+                    "harm": 35,
+                    "net": 22
+                  },
+                  "ecommerce": {
+                    "rescue": 3,
+                    "harm": 2,
+                    "net": 1
+                  },
+                  "education": {
+                    "rescue": 8,
+                    "harm": 5,
+                    "net": 3
+                  },
+                  "social": {
+                    "rescue": 46,
+                    "harm": 28,
+                    "net": 18
+                  },
+                  "gold_negative": {
+                    "rescue": 15,
+                    "harm": 12,
+                    "net": 3
+                  },
+                  "gold_neutral": {
+                    "rescue": 27,
+                    "harm": 19,
+                    "net": 8
+                  },
+                  "gold_positive": {
+                    "rescue": 15,
+                    "harm": 4,
+                    "net": 11
+                  }
+                }
+              ]
+            },
+            "conf_len_mix": {
+              "per_seed": [
+                {
+                  "seed": 13,
+                  "n_sent": 241,
+                  "all": {
+                    "rescue": 58,
+                    "harm": 48,
+                    "net": 10
+                  },
+                  "ecommerce": {
+                    "rescue": 4,
+                    "harm": 2,
+                    "net": 2
+                  },
+                  "education": {
+                    "rescue": 9,
+                    "harm": 6,
+                    "net": 3
+                  },
+                  "social": {
+                    "rescue": 45,
+                    "harm": 40,
+                    "net": 5
+                  },
+                  "gold_negative": {
+                    "rescue": 20,
+                    "harm": 16,
+                    "net": 4
+                  },
+                  "gold_neutral": {
+                    "rescue": 25,
+                    "harm": 25,
+                    "net": 0
+                  },
+                  "gold_positive": {
+                    "rescue": 13,
+                    "harm": 7,
+                    "net": 6
+                  }
+                },
+                {
+                  "seed": 42,
+                  "n_sent": 235,
+                  "all": {
+                    "rescue": 57,
+                    "harm": 38,
+                    "net": 19
+                  },
+                  "ecommerce": {
+                    "rescue": 5,
+                    "harm": 3,
+                    "net": 2
+                  },
+                  "education": {
+                    "rescue": 5,
+                    "harm": 1,
+                    "net": 4
+                  },
+                  "social": {
+                    "rescue": 47,
+                    "harm": 34,
+                    "net": 13
+                  },
+                  "gold_negative": {
+                    "rescue": 17,
+                    "harm": 9,
+                    "net": 8
+                  },
+                  "gold_neutral": {
+                    "rescue": 29,
+                    "harm": 23,
+                    "net": 6
+                  },
+                  "gold_positive": {
+                    "rescue": 11,
+                    "harm": 6,
+                    "net": 5
+                  }
+                },
+                {
+                  "seed": 2027,
+                  "n_sent": 234,
+                  "all": {
+                    "rescue": 59,
+                    "harm": 34,
+                    "net": 25
+                  },
+                  "ecommerce": {
+                    "rescue": 3,
+                    "harm": 2,
+                    "net": 1
+                  },
+                  "education": {
+                    "rescue": 9,
+                    "harm": 4,
+                    "net": 5
+                  },
+                  "social": {
+                    "rescue": 47,
+                    "harm": 28,
+                    "net": 19
+                  },
+                  "gold_negative": {
+                    "rescue": 15,
+                    "harm": 11,
+                    "net": 4
+                  },
+                  "gold_neutral": {
+                    "rescue": 29,
+                    "harm": 19,
+                    "net": 10
+                  },
+                  "gold_positive": {
+                    "rescue": 15,
+                    "harm": 4,
+                    "net": 11
+                  }
+                }
+              ]
+            }
+          },
+          "0.3": {
+            "rconf": {
+              "per_seed": [
+                {
+                  "seed": 13,
+                  "n_sent": 342,
+                  "all": {
+                    "rescue": 67,
+                    "harm": 60,
+                    "net": 7
+                  },
+                  "ecommerce": {
+                    "rescue": 4,
+                    "harm": 2,
+                    "net": 2
+                  },
+                  "education": {
+                    "rescue": 10,
+                    "harm": 10,
+                    "net": 0
+                  },
+                  "social": {
+                    "rescue": 53,
+                    "harm": 48,
+                    "net": 5
+                  },
+                  "gold_negative": {
+                    "rescue": 24,
+                    "harm": 22,
+                    "net": 2
+                  },
+                  "gold_neutral": {
+                    "rescue": 29,
+                    "harm": 30,
+                    "net": -1
+                  },
+                  "gold_positive": {
+                    "rescue": 14,
+                    "harm": 8,
+                    "net": 6
+                  }
+                },
+                {
+                  "seed": 42,
+                  "n_sent": 356,
+                  "all": {
+                    "rescue": 72,
+                    "harm": 55,
+                    "net": 17
+                  },
+                  "ecommerce": {
+                    "rescue": 5,
+                    "harm": 5,
+                    "net": 0
+                  },
+                  "education": {
+                    "rescue": 6,
+                    "harm": 6,
+                    "net": 0
+                  },
+                  "social": {
+                    "rescue": 61,
+                    "harm": 44,
+                    "net": 17
+                  },
+                  "gold_negative": {
+                    "rescue": 19,
+                    "harm": 17,
+                    "net": 2
+                  },
+                  "gold_neutral": {
+                    "rescue": 41,
+                    "harm": 30,
+                    "net": 11
+                  },
+                  "gold_positive": {
+                    "rescue": 12,
+                    "harm": 8,
+                    "net": 4
+                  }
+                },
+                {
+                  "seed": 2027,
+                  "n_sent": 349,
+                  "all": {
+                    "rescue": 76,
+                    "harm": 55,
+                    "net": 21
+                  },
+                  "ecommerce": {
+                    "rescue": 3,
+                    "harm": 3,
+                    "net": 0
+                  },
+                  "education": {
+                    "rescue": 11,
+                    "harm": 8,
+                    "net": 3
+                  },
+                  "social": {
+                    "rescue": 62,
+                    "harm": 44,
+                    "net": 18
+                  },
+                  "gold_negative": {
+                    "rescue": 16,
+                    "harm": 19,
+                    "net": -3
+                  },
+                  "gold_neutral": {
+                    "rescue": 39,
+                    "harm": 28,
+                    "net": 11
+                  },
+                  "gold_positive": {
+                    "rescue": 21,
+                    "harm": 8,
+                    "net": 13
+                  }
+                }
+              ]
+            },
+            "conf_len": {
+              "per_seed": [
+                {
+                  "seed": 13,
+                  "n_sent": 347,
+                  "all": {
+                    "rescue": 66,
+                    "harm": 61,
+                    "net": 5
+                  },
+                  "ecommerce": {
+                    "rescue": 4,
+                    "harm": 2,
+                    "net": 2
+                  },
+                  "education": {
+                    "rescue": 10,
+                    "harm": 10,
+                    "net": 0
+                  },
+                  "social": {
+                    "rescue": 52,
+                    "harm": 49,
+                    "net": 3
+                  },
+                  "gold_negative": {
+                    "rescue": 24,
+                    "harm": 22,
+                    "net": 2
+                  },
+                  "gold_neutral": {
+                    "rescue": 28,
+                    "harm": 31,
+                    "net": -3
+                  },
+                  "gold_positive": {
+                    "rescue": 14,
+                    "harm": 8,
+                    "net": 6
+                  }
+                },
+                {
+                  "seed": 42,
+                  "n_sent": 353,
+                  "all": {
+                    "rescue": 72,
+                    "harm": 56,
+                    "net": 16
+                  },
+                  "ecommerce": {
+                    "rescue": 5,
+                    "harm": 5,
+                    "net": 0
+                  },
+                  "education": {
+                    "rescue": 6,
+                    "harm": 6,
+                    "net": 0
+                  },
+                  "social": {
+                    "rescue": 61,
+                    "harm": 45,
+                    "net": 16
+                  },
+                  "gold_negative": {
+                    "rescue": 19,
+                    "harm": 17,
+                    "net": 2
+                  },
+                  "gold_neutral": {
+                    "rescue": 41,
+                    "harm": 31,
+                    "net": 10
+                  },
+                  "gold_positive": {
+                    "rescue": 12,
+                    "harm": 8,
+                    "net": 4
+                  }
+                },
+                {
+                  "seed": 2027,
+                  "n_sent": 350,
+                  "all": {
+                    "rescue": 76,
+                    "harm": 54,
+                    "net": 22
+                  },
+                  "ecommerce": {
+                    "rescue": 3,
+                    "harm": 3,
+                    "net": 0
+                  },
+                  "education": {
+                    "rescue": 11,
+                    "harm": 8,
+                    "net": 3
+                  },
+                  "social": {
+                    "rescue": 62,
+                    "harm": 43,
+                    "net": 19
+                  },
+                  "gold_negative": {
+                    "rescue": 16,
+                    "harm": 19,
+                    "net": -3
+                  },
+                  "gold_neutral": {
+                    "rescue": 39,
+                    "harm": 27,
+                    "net": 12
+                  },
+                  "gold_positive": {
+                    "rescue": 21,
+                    "harm": 8,
+                    "net": 13
+                  }
+                }
+              ]
+            },
+            "conf_len_mix": {
+              "per_seed": [
+                {
+                  "seed": 13,
+                  "n_sent": 356,
+                  "all": {
+                    "rescue": 67,
+                    "harm": 60,
+                    "net": 7
+                  },
+                  "ecommerce": {
+                    "rescue": 4,
+                    "harm": 2,
+                    "net": 2
+                  },
+                  "education": {
+                    "rescue": 11,
+                    "harm": 9,
+                    "net": 2
+                  },
+                  "social": {
+                    "rescue": 52,
+                    "harm": 49,
+                    "net": 3
+                  },
+                  "gold_negative": {
+                    "rescue": 24,
+                    "harm": 21,
+                    "net": 3
+                  },
+                  "gold_neutral": {
+                    "rescue": 28,
+                    "harm": 31,
+                    "net": -3
+                  },
+                  "gold_positive": {
+                    "rescue": 15,
+                    "harm": 8,
+                    "net": 7
+                  }
+                },
+                {
+                  "seed": 42,
+                  "n_sent": 344,
+                  "all": {
+                    "rescue": 70,
+                    "harm": 57,
+                    "net": 13
+                  },
+                  "ecommerce": {
+                    "rescue": 5,
+                    "harm": 5,
+                    "net": 0
+                  },
+                  "education": {
+                    "rescue": 6,
+                    "harm": 6,
+                    "net": 0
+                  },
+                  "social": {
+                    "rescue": 59,
+                    "harm": 46,
+                    "net": 13
+                  },
+                  "gold_negative": {
+                    "rescue": 19,
+                    "harm": 17,
+                    "net": 2
+                  },
+                  "gold_neutral": {
+                    "rescue": 39,
+                    "harm": 32,
+                    "net": 7
+                  },
+                  "gold_positive": {
+                    "rescue": 12,
+                    "harm": 8,
+                    "net": 4
+                  }
+                },
+                {
+                  "seed": 2027,
+                  "n_sent": 349,
+                  "all": {
+                    "rescue": 77,
+                    "harm": 54,
+                    "net": 23
+                  },
+                  "ecommerce": {
+                    "rescue": 3,
+                    "harm": 3,
+                    "net": 0
+                  },
+                  "education": {
+                    "rescue": 11,
+                    "harm": 7,
+                    "net": 4
+                  },
+                  "social": {
+                    "rescue": 63,
+                    "harm": 44,
+                    "net": 19
+                  },
+                  "gold_negative": {
+                    "rescue": 16,
+                    "harm": 17,
+                    "net": -1
+                  },
+                  "gold_neutral": {
+                    "rescue": 40,
+                    "harm": 29,
+                    "net": 11
+                  },
+                  "gold_positive": {
+                    "rescue": 21,
+                    "harm": 8,
+                    "net": 13
+                  }
+                }
+              ]
+            }
+          }
+        }
+      },
+      "exact": {
+        "phobert": {
+          "0.1": {
+            "rconf": {
+              "per_seed": [
+                {
+                  "seed": 13,
+                  "n_sent": 120,
+                  "all": {
+                    "rescue": 42,
+                    "harm": 20,
+                    "net": 22
+                  },
+                  "ecommerce": {
+                    "rescue": 5,
+                    "harm": 1,
+                    "net": 4
+                  },
+                  "education": {
+                    "rescue": 3,
+                    "harm": 4,
+                    "net": -1
+                  },
+                  "social": {
+                    "rescue": 34,
+                    "harm": 15,
+                    "net": 19
+                  },
+                  "gold_negative": {
+                    "rescue": 13,
+                    "harm": 7,
+                    "net": 6
+                  },
+                  "gold_neutral": {
+                    "rescue": 20,
+                    "harm": 9,
+                    "net": 11
+                  },
+                  "gold_positive": {
+                    "rescue": 9,
+                    "harm": 4,
+                    "net": 5
+                  }
+                },
+                {
+                  "seed": 42,
+                  "n_sent": 120,
+                  "all": {
+                    "rescue": 32,
+                    "harm": 22,
+                    "net": 10
+                  },
+                  "ecommerce": {
+                    "rescue": 4,
+                    "harm": 2,
+                    "net": 2
+                  },
+                  "education": {
+                    "rescue": 6,
+                    "harm": 1,
+                    "net": 5
+                  },
+                  "social": {
+                    "rescue": 22,
+                    "harm": 19,
+                    "net": 3
+                  },
+                  "gold_negative": {
+                    "rescue": 6,
+                    "harm": 8,
+                    "net": -2
+                  },
+                  "gold_neutral": {
+                    "rescue": 17,
+                    "harm": 9,
+                    "net": 8
+                  },
+                  "gold_positive": {
+                    "rescue": 9,
+                    "harm": 5,
+                    "net": 4
+                  }
+                },
+                {
+                  "seed": 2027,
+                  "n_sent": 120,
+                  "all": {
+                    "rescue": 34,
+                    "harm": 18,
+                    "net": 16
+                  },
+                  "ecommerce": {
+                    "rescue": 2,
+                    "harm": 1,
+                    "net": 1
+                  },
+                  "education": {
+                    "rescue": 3,
+                    "harm": 2,
+                    "net": 1
+                  },
+                  "social": {
+                    "rescue": 29,
+                    "harm": 15,
+                    "net": 14
+                  },
+                  "gold_negative": {
+                    "rescue": 7,
+                    "harm": 6,
+                    "net": 1
+                  },
+                  "gold_neutral": {
+                    "rescue": 23,
+                    "harm": 9,
+                    "net": 14
+                  },
+                  "gold_positive": {
+                    "rescue": 4,
+                    "harm": 3,
+                    "net": 1
+                  }
+                }
+              ]
+            },
+            "conf_len": {
+              "per_seed": [
+                {
+                  "seed": 13,
+                  "n_sent": 120,
+                  "all": {
+                    "rescue": 36,
+                    "harm": 24,
+                    "net": 12
+                  },
+                  "ecommerce": {
+                    "rescue": 1,
+                    "harm": 0,
+                    "net": 1
+                  },
+                  "education": {
+                    "rescue": 2,
+                    "harm": 4,
+                    "net": -2
+                  },
+                  "social": {
+                    "rescue": 33,
+                    "harm": 20,
+                    "net": 13
+                  },
+                  "gold_negative": {
+                    "rescue": 9,
+                    "harm": 4,
+                    "net": 5
+                  },
+                  "gold_neutral": {
+                    "rescue": 18,
+                    "harm": 15,
+                    "net": 3
+                  },
+                  "gold_positive": {
+                    "rescue": 9,
+                    "harm": 5,
+                    "net": 4
+                  }
+                },
+                {
+                  "seed": 42,
+                  "n_sent": 120,
+                  "all": {
+                    "rescue": 30,
+                    "harm": 20,
+                    "net": 10
+                  },
+                  "ecommerce": {
+                    "rescue": 2,
+                    "harm": 0,
+                    "net": 2
+                  },
+                  "education": {
+                    "rescue": 6,
+                    "harm": 1,
+                    "net": 5
+                  },
+                  "social": {
+                    "rescue": 22,
+                    "harm": 19,
+                    "net": 3
+                  },
+                  "gold_negative": {
+                    "rescue": 8,
+                    "harm": 6,
+                    "net": 2
+                  },
+                  "gold_neutral": {
+                    "rescue": 13,
+                    "harm": 10,
+                    "net": 3
+                  },
+                  "gold_positive": {
+                    "rescue": 9,
+                    "harm": 4,
+                    "net": 5
+                  }
+                },
+                {
+                  "seed": 2027,
+                  "n_sent": 120,
+                  "all": {
+                    "rescue": 32,
+                    "harm": 18,
+                    "net": 14
+                  },
+                  "ecommerce": {
+                    "rescue": 1,
+                    "harm": 0,
+                    "net": 1
+                  },
+                  "education": {
+                    "rescue": 3,
+                    "harm": 2,
+                    "net": 1
+                  },
+                  "social": {
+                    "rescue": 28,
+                    "harm": 16,
+                    "net": 12
+                  },
+                  "gold_negative": {
+                    "rescue": 7,
+                    "harm": 2,
+                    "net": 5
+                  },
+                  "gold_neutral": {
+                    "rescue": 20,
+                    "harm": 13,
+                    "net": 7
+                  },
+                  "gold_positive": {
+                    "rescue": 5,
+                    "harm": 3,
+                    "net": 2
+                  }
+                }
+              ]
+            },
+            "conf_len_mix": {
+              "per_seed": [
+                {
+                  "seed": 13,
+                  "n_sent": 120,
+                  "all": {
+                    "rescue": 36,
+                    "harm": 22,
+                    "net": 14
+                  },
+                  "ecommerce": {
+                    "rescue": 2,
+                    "harm": 0,
+                    "net": 2
+                  },
+                  "education": {
+                    "rescue": 1,
+                    "harm": 4,
+                    "net": -3
+                  },
+                  "social": {
+                    "rescue": 33,
+                    "harm": 18,
+                    "net": 15
+                  },
+                  "gold_negative": {
+                    "rescue": 10,
+                    "harm": 4,
+                    "net": 6
+                  },
+                  "gold_neutral": {
+                    "rescue": 17,
+                    "harm": 13,
+                    "net": 4
+                  },
+                  "gold_positive": {
+                    "rescue": 9,
+                    "harm": 5,
+                    "net": 4
+                  }
+                },
+                {
+                  "seed": 42,
+                  "n_sent": 120,
+                  "all": {
+                    "rescue": 31,
+                    "harm": 21,
+                    "net": 10
+                  },
+                  "ecommerce": {
+                    "rescue": 2,
+                    "harm": 1,
+                    "net": 1
+                  },
+                  "education": {
+                    "rescue": 6,
+                    "harm": 1,
+                    "net": 5
+                  },
+                  "social": {
+                    "rescue": 23,
+                    "harm": 19,
+                    "net": 4
+                  },
+                  "gold_negative": {
+                    "rescue": 8,
+                    "harm": 6,
+                    "net": 2
+                  },
+                  "gold_neutral": {
+                    "rescue": 14,
+                    "harm": 10,
+                    "net": 4
+                  },
+                  "gold_positive": {
+                    "rescue": 9,
+                    "harm": 5,
+                    "net": 4
+                  }
+                },
+                {
+                  "seed": 2027,
+                  "n_sent": 120,
+                  "all": {
+                    "rescue": 34,
+                    "harm": 17,
+                    "net": 17
+                  },
+                  "ecommerce": {
+                    "rescue": 1,
+                    "harm": 0,
+                    "net": 1
+                  },
+                  "education": {
+                    "rescue": 4,
+                    "harm": 2,
+                    "net": 2
+                  },
+                  "social": {
+                    "rescue": 29,
+                    "harm": 15,
+                    "net": 14
+                  },
+                  "gold_negative": {
+                    "rescue": 6,
+                    "harm": 2,
+                    "net": 4
+                  },
+                  "gold_neutral": {
+                    "rescue": 21,
+                    "harm": 12,
+                    "net": 9
+                  },
+                  "gold_positive": {
+                    "rescue": 7,
+                    "harm": 3,
+                    "net": 4
+                  }
+                }
+              ]
+            }
+          },
+          "0.2": {
+            "rconf": {
+              "per_seed": [
+                {
+                  "seed": 13,
+                  "n_sent": 240,
+                  "all": {
+                    "rescue": 64,
+                    "harm": 38,
+                    "net": 26
+                  },
+                  "ecommerce": {
+                    "rescue": 5,
+                    "harm": 2,
+                    "net": 3
+                  },
+                  "education": {
+                    "rescue": 4,
+                    "harm": 5,
+                    "net": -1
+                  },
+                  "social": {
+                    "rescue": 55,
+                    "harm": 31,
+                    "net": 24
+                  },
+                  "gold_negative": {
+                    "rescue": 18,
+                    "harm": 10,
+                    "net": 8
+                  },
+                  "gold_neutral": {
+                    "rescue": 33,
+                    "harm": 22,
+                    "net": 11
+                  },
+                  "gold_positive": {
+                    "rescue": 13,
+                    "harm": 6,
+                    "net": 7
+                  }
+                },
+                {
+                  "seed": 42,
+                  "n_sent": 240,
+                  "all": {
+                    "rescue": 59,
+                    "harm": 45,
+                    "net": 14
+                  },
+                  "ecommerce": {
+                    "rescue": 6,
+                    "harm": 4,
+                    "net": 2
+                  },
+                  "education": {
+                    "rescue": 10,
+                    "harm": 6,
+                    "net": 4
+                  },
+                  "social": {
+                    "rescue": 43,
+                    "harm": 35,
+                    "net": 8
+                  },
+                  "gold_negative": {
+                    "rescue": 13,
+                    "harm": 16,
+                    "net": -3
+                  },
+                  "gold_neutral": {
+                    "rescue": 32,
+                    "harm": 23,
+                    "net": 9
+                  },
+                  "gold_positive": {
+                    "rescue": 14,
+                    "harm": 6,
+                    "net": 8
+                  }
+                },
+                {
+                  "seed": 2027,
+                  "n_sent": 240,
+                  "all": {
+                    "rescue": 56,
+                    "harm": 36,
+                    "net": 20
+                  },
+                  "ecommerce": {
+                    "rescue": 3,
+                    "harm": 2,
+                    "net": 1
+                  },
+                  "education": {
+                    "rescue": 4,
+                    "harm": 6,
+                    "net": -2
+                  },
+                  "social": {
+                    "rescue": 49,
+                    "harm": 28,
+                    "net": 21
+                  },
+                  "gold_negative": {
+                    "rescue": 12,
+                    "harm": 11,
+                    "net": 1
+                  },
+                  "gold_neutral": {
+                    "rescue": 35,
+                    "harm": 19,
+                    "net": 16
+                  },
+                  "gold_positive": {
+                    "rescue": 9,
+                    "harm": 6,
+                    "net": 3
+                  }
+                }
+              ]
+            },
+            "conf_len": {
+              "per_seed": [
+                {
+                  "seed": 13,
+                  "n_sent": 240,
+                  "all": {
+                    "rescue": 61,
+                    "harm": 40,
+                    "net": 21
+                  },
+                  "ecommerce": {
+                    "rescue": 4,
+                    "harm": 2,
+                    "net": 2
+                  },
+                  "education": {
+                    "rescue": 5,
+                    "harm": 5,
+                    "net": 0
+                  },
+                  "social": {
+                    "rescue": 52,
+                    "harm": 33,
+                    "net": 19
+                  },
+                  "gold_negative": {
+                    "rescue": 19,
+                    "harm": 11,
+                    "net": 8
+                  },
+                  "gold_neutral": {
+                    "rescue": 31,
+                    "harm": 23,
+                    "net": 8
+                  },
+                  "gold_positive": {
+                    "rescue": 11,
+                    "harm": 6,
+                    "net": 5
+                  }
+                },
+                {
+                  "seed": 42,
+                  "n_sent": 240,
+                  "all": {
+                    "rescue": 54,
+                    "harm": 45,
+                    "net": 9
+                  },
+                  "ecommerce": {
+                    "rescue": 4,
+                    "harm": 3,
+                    "net": 1
+                  },
+                  "education": {
+                    "rescue": 10,
+                    "harm": 6,
+                    "net": 4
+                  },
+                  "social": {
+                    "rescue": 40,
+                    "harm": 36,
+                    "net": 4
+                  },
+                  "gold_negative": {
+                    "rescue": 14,
+                    "harm": 14,
+                    "net": 0
+                  },
+                  "gold_neutral": {
+                    "rescue": 27,
+                    "harm": 25,
+                    "net": 2
+                  },
+                  "gold_positive": {
+                    "rescue": 13,
+                    "harm": 6,
+                    "net": 7
+                  }
+                },
+                {
+                  "seed": 2027,
+                  "n_sent": 240,
+                  "all": {
+                    "rescue": 51,
+                    "harm": 37,
+                    "net": 14
+                  },
+                  "ecommerce": {
+                    "rescue": 2,
+                    "harm": 1,
+                    "net": 1
+                  },
+                  "education": {
+                    "rescue": 4,
+                    "harm": 6,
+                    "net": -2
+                  },
+                  "social": {
+                    "rescue": 45,
+                    "harm": 30,
+                    "net": 15
+                  },
+                  "gold_negative": {
+                    "rescue": 12,
+                    "harm": 10,
+                    "net": 2
+                  },
+                  "gold_neutral": {
+                    "rescue": 31,
+                    "harm": 22,
+                    "net": 9
+                  },
+                  "gold_positive": {
+                    "rescue": 8,
+                    "harm": 5,
+                    "net": 3
+                  }
+                }
+              ]
+            },
+            "conf_len_mix": {
+              "per_seed": [
+                {
+                  "seed": 13,
+                  "n_sent": 240,
+                  "all": {
+                    "rescue": 61,
+                    "harm": 38,
+                    "net": 23
+                  },
+                  "ecommerce": {
+                    "rescue": 4,
+                    "harm": 2,
+                    "net": 2
+                  },
+                  "education": {
+                    "rescue": 5,
+                    "harm": 5,
+                    "net": 0
+                  },
+                  "social": {
+                    "rescue": 52,
+                    "harm": 31,
+                    "net": 21
+                  },
+                  "gold_negative": {
+                    "rescue": 18,
+                    "harm": 10,
+                    "net": 8
+                  },
+                  "gold_neutral": {
+                    "rescue": 32,
+                    "harm": 22,
+                    "net": 10
+                  },
+                  "gold_positive": {
+                    "rescue": 11,
+                    "harm": 6,
+                    "net": 5
+                  }
+                },
+                {
+                  "seed": 42,
+                  "n_sent": 240,
+                  "all": {
+                    "rescue": 57,
+                    "harm": 45,
+                    "net": 12
+                  },
+                  "ecommerce": {
+                    "rescue": 4,
+                    "harm": 3,
+                    "net": 1
+                  },
+                  "education": {
+                    "rescue": 10,
+                    "harm": 5,
+                    "net": 5
+                  },
+                  "social": {
+                    "rescue": 43,
+                    "harm": 37,
+                    "net": 6
+                  },
+                  "gold_negative": {
+                    "rescue": 14,
+                    "harm": 13,
+                    "net": 1
+                  },
+                  "gold_neutral": {
+                    "rescue": 30,
+                    "harm": 26,
+                    "net": 4
+                  },
+                  "gold_positive": {
+                    "rescue": 13,
+                    "harm": 6,
+                    "net": 7
+                  }
+                },
+                {
+                  "seed": 2027,
+                  "n_sent": 240,
+                  "all": {
+                    "rescue": 51,
+                    "harm": 37,
+                    "net": 14
+                  },
+                  "ecommerce": {
+                    "rescue": 2,
+                    "harm": 2,
+                    "net": 0
+                  },
+                  "education": {
+                    "rescue": 4,
+                    "harm": 6,
+                    "net": -2
+                  },
+                  "social": {
+                    "rescue": 45,
+                    "harm": 29,
+                    "net": 16
+                  },
+                  "gold_negative": {
+                    "rescue": 12,
+                    "harm": 10,
+                    "net": 2
+                  },
+                  "gold_neutral": {
+                    "rescue": 32,
+                    "harm": 21,
+                    "net": 11
+                  },
+                  "gold_positive": {
+                    "rescue": 7,
+                    "harm": 6,
+                    "net": 1
+                  }
+                }
+              ]
+            }
+          },
+          "0.3": {
+            "rconf": {
+              "per_seed": [
+                {
+                  "seed": 13,
+                  "n_sent": 360,
+                  "all": {
+                    "rescue": 81,
+                    "harm": 61,
+                    "net": 20
+                  },
+                  "ecommerce": {
+                    "rescue": 6,
+                    "harm": 3,
+                    "net": 3
+                  },
+                  "education": {
+                    "rescue": 8,
+                    "harm": 9,
+                    "net": -1
+                  },
+                  "social": {
+                    "rescue": 67,
+                    "harm": 49,
+                    "net": 18
+                  },
+                  "gold_negative": {
+                    "rescue": 22,
+                    "harm": 18,
+                    "net": 4
+                  },
+                  "gold_neutral": {
+                    "rescue": 46,
+                    "harm": 35,
+                    "net": 11
+                  },
+                  "gold_positive": {
+                    "rescue": 13,
+                    "harm": 8,
+                    "net": 5
+                  }
+                },
+                {
+                  "seed": 42,
+                  "n_sent": 360,
+                  "all": {
+                    "rescue": 74,
+                    "harm": 67,
+                    "net": 7
+                  },
+                  "ecommerce": {
+                    "rescue": 6,
+                    "harm": 6,
+                    "net": 0
+                  },
+                  "education": {
+                    "rescue": 11,
+                    "harm": 11,
+                    "net": 0
+                  },
+                  "social": {
+                    "rescue": 57,
+                    "harm": 50,
+                    "net": 7
+                  },
+                  "gold_negative": {
+                    "rescue": 19,
+                    "harm": 25,
+                    "net": -6
+                  },
+                  "gold_neutral": {
+                    "rescue": 39,
+                    "harm": 33,
+                    "net": 6
+                  },
+                  "gold_positive": {
+                    "rescue": 16,
+                    "harm": 9,
+                    "net": 7
+                  }
+                },
+                {
+                  "seed": 2027,
+                  "n_sent": 360,
+                  "all": {
+                    "rescue": 68,
+                    "harm": 56,
+                    "net": 12
+                  },
+                  "ecommerce": {
+                    "rescue": 6,
+                    "harm": 4,
+                    "net": 2
+                  },
+                  "education": {
+                    "rescue": 4,
+                    "harm": 8,
+                    "net": -4
+                  },
+                  "social": {
+                    "rescue": 58,
+                    "harm": 44,
+                    "net": 14
+                  },
+                  "gold_negative": {
+                    "rescue": 17,
+                    "harm": 16,
+                    "net": 1
+                  },
+                  "gold_neutral": {
+                    "rescue": 41,
+                    "harm": 30,
+                    "net": 11
+                  },
+                  "gold_positive": {
+                    "rescue": 10,
+                    "harm": 10,
+                    "net": 0
+                  }
+                }
+              ]
+            },
+            "conf_len": {
+              "per_seed": [
+                {
+                  "seed": 13,
+                  "n_sent": 360,
+                  "all": {
+                    "rescue": 80,
+                    "harm": 59,
+                    "net": 21
+                  },
+                  "ecommerce": {
+                    "rescue": 6,
+                    "harm": 3,
+                    "net": 3
+                  },
+                  "education": {
+                    "rescue": 8,
+                    "harm": 7,
+                    "net": 1
+                  },
+                  "social": {
+                    "rescue": 66,
+                    "harm": 49,
+                    "net": 17
+                  },
+                  "gold_negative": {
+                    "rescue": 21,
+                    "harm": 15,
+                    "net": 6
+                  },
+                  "gold_neutral": {
+                    "rescue": 45,
+                    "harm": 36,
+                    "net": 9
+                  },
+                  "gold_positive": {
+                    "rescue": 14,
+                    "harm": 8,
+                    "net": 6
+                  }
+                },
+                {
+                  "seed": 42,
+                  "n_sent": 360,
+                  "all": {
+                    "rescue": 74,
+                    "harm": 68,
+                    "net": 6
+                  },
+                  "ecommerce": {
+                    "rescue": 6,
+                    "harm": 5,
+                    "net": 1
+                  },
+                  "education": {
+                    "rescue": 11,
+                    "harm": 11,
+                    "net": 0
+                  },
+                  "social": {
+                    "rescue": 57,
+                    "harm": 52,
+                    "net": 5
+                  },
+                  "gold_negative": {
+                    "rescue": 19,
+                    "harm": 24,
+                    "net": -5
+                  },
+                  "gold_neutral": {
+                    "rescue": 39,
+                    "harm": 35,
+                    "net": 4
+                  },
+                  "gold_positive": {
+                    "rescue": 16,
+                    "harm": 9,
+                    "net": 7
+                  }
+                },
+                {
+                  "seed": 2027,
+                  "n_sent": 360,
+                  "all": {
+                    "rescue": 67,
+                    "harm": 58,
+                    "net": 9
+                  },
+                  "ecommerce": {
+                    "rescue": 5,
+                    "harm": 3,
+                    "net": 2
+                  },
+                  "education": {
+                    "rescue": 5,
+                    "harm": 9,
+                    "net": -4
+                  },
+                  "social": {
+                    "rescue": 57,
+                    "harm": 46,
+                    "net": 11
+                  },
+                  "gold_negative": {
+                    "rescue": 17,
+                    "harm": 18,
+                    "net": -1
+                  },
+                  "gold_neutral": {
+                    "rescue": 40,
+                    "harm": 31,
+                    "net": 9
+                  },
+                  "gold_positive": {
+                    "rescue": 10,
+                    "harm": 9,
+                    "net": 1
+                  }
+                }
+              ]
+            },
+            "conf_len_mix": {
+              "per_seed": [
+                {
+                  "seed": 13,
+                  "n_sent": 360,
+                  "all": {
+                    "rescue": 80,
+                    "harm": 59,
+                    "net": 21
+                  },
+                  "ecommerce": {
+                    "rescue": 6,
+                    "harm": 3,
+                    "net": 3
+                  },
+                  "education": {
+                    "rescue": 8,
+                    "harm": 7,
+                    "net": 1
+                  },
+                  "social": {
+                    "rescue": 66,
+                    "harm": 49,
+                    "net": 17
+                  },
+                  "gold_negative": {
+                    "rescue": 21,
+                    "harm": 15,
+                    "net": 6
+                  },
+                  "gold_neutral": {
+                    "rescue": 45,
+                    "harm": 36,
+                    "net": 9
+                  },
+                  "gold_positive": {
+                    "rescue": 14,
+                    "harm": 8,
+                    "net": 6
+                  }
+                },
+                {
+                  "seed": 42,
+                  "n_sent": 360,
+                  "all": {
+                    "rescue": 75,
+                    "harm": 67,
+                    "net": 8
+                  },
+                  "ecommerce": {
+                    "rescue": 6,
+                    "harm": 5,
+                    "net": 1
+                  },
+                  "education": {
+                    "rescue": 11,
+                    "harm": 11,
+                    "net": 0
+                  },
+                  "social": {
+                    "rescue": 58,
+                    "harm": 51,
+                    "net": 7
+                  },
+                  "gold_negative": {
+                    "rescue": 19,
+                    "harm": 23,
+                    "net": -4
+                  },
+                  "gold_neutral": {
+                    "rescue": 40,
+                    "harm": 35,
+                    "net": 5
+                  },
+                  "gold_positive": {
+                    "rescue": 16,
+                    "harm": 9,
+                    "net": 7
+                  }
+                },
+                {
+                  "seed": 2027,
+                  "n_sent": 360,
+                  "all": {
+                    "rescue": 64,
+                    "harm": 55,
+                    "net": 9
+                  },
+                  "ecommerce": {
+                    "rescue": 4,
+                    "harm": 3,
+                    "net": 1
+                  },
+                  "education": {
+                    "rescue": 4,
+                    "harm": 8,
+                    "net": -4
+                  },
+                  "social": {
+                    "rescue": 56,
+                    "harm": 44,
+                    "net": 12
+                  },
+                  "gold_negative": {
+                    "rescue": 16,
+                    "harm": 16,
+                    "net": 0
+                  },
+                  "gold_neutral": {
+                    "rescue": 38,
+                    "harm": 30,
+                    "net": 8
+                  },
+                  "gold_positive": {
+                    "rescue": 10,
+                    "harm": 9,
+                    "net": 1
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "xlmr": {
+          "0.1": {
+            "rconf": {
+              "per_seed": [
+                {
+                  "seed": 13,
+                  "n_sent": 120,
+                  "all": {
+                    "rescue": 31,
+                    "harm": 23,
+                    "net": 8
+                  },
+                  "ecommerce": {
+                    "rescue": 2,
+                    "harm": 0,
+                    "net": 2
+                  },
+                  "education": {
+                    "rescue": 4,
+                    "harm": 3,
+                    "net": 1
+                  },
+                  "social": {
+                    "rescue": 25,
+                    "harm": 20,
+                    "net": 5
+                  },
+                  "gold_negative": {
+                    "rescue": 8,
+                    "harm": 9,
+                    "net": -1
+                  },
+                  "gold_neutral": {
+                    "rescue": 15,
+                    "harm": 11,
+                    "net": 4
+                  },
+                  "gold_positive": {
+                    "rescue": 8,
+                    "harm": 3,
+                    "net": 5
+                  }
+                },
+                {
+                  "seed": 42,
+                  "n_sent": 120,
+                  "all": {
+                    "rescue": 44,
+                    "harm": 20,
+                    "net": 24
+                  },
+                  "ecommerce": {
+                    "rescue": 4,
+                    "harm": 3,
+                    "net": 1
+                  },
+                  "education": {
+                    "rescue": 2,
+                    "harm": 0,
+                    "net": 2
+                  },
+                  "social": {
+                    "rescue": 38,
+                    "harm": 17,
+                    "net": 21
+                  },
+                  "gold_negative": {
+                    "rescue": 14,
+                    "harm": 5,
+                    "net": 9
+                  },
+                  "gold_neutral": {
+                    "rescue": 22,
+                    "harm": 12,
+                    "net": 10
+                  },
+                  "gold_positive": {
+                    "rescue": 8,
+                    "harm": 3,
+                    "net": 5
+                  }
+                },
+                {
+                  "seed": 2027,
+                  "n_sent": 120,
+                  "all": {
+                    "rescue": 42,
+                    "harm": 13,
+                    "net": 29
+                  },
+                  "ecommerce": {
+                    "rescue": 2,
+                    "harm": 1,
+                    "net": 1
+                  },
+                  "education": {
+                    "rescue": 5,
+                    "harm": 0,
+                    "net": 5
+                  },
+                  "social": {
+                    "rescue": 35,
+                    "harm": 12,
+                    "net": 23
+                  },
+                  "gold_negative": {
+                    "rescue": 12,
+                    "harm": 3,
+                    "net": 9
+                  },
+                  "gold_neutral": {
+                    "rescue": 20,
+                    "harm": 9,
+                    "net": 11
+                  },
+                  "gold_positive": {
+                    "rescue": 10,
+                    "harm": 1,
+                    "net": 9
+                  }
+                }
+              ]
+            },
+            "conf_len": {
+              "per_seed": [
+                {
+                  "seed": 13,
+                  "n_sent": 120,
+                  "all": {
+                    "rescue": 31,
+                    "harm": 23,
+                    "net": 8
+                  },
+                  "ecommerce": {
+                    "rescue": 1,
+                    "harm": 0,
+                    "net": 1
+                  },
+                  "education": {
+                    "rescue": 4,
+                    "harm": 2,
+                    "net": 2
+                  },
+                  "social": {
+                    "rescue": 26,
+                    "harm": 21,
+                    "net": 5
+                  },
+                  "gold_negative": {
+                    "rescue": 8,
+                    "harm": 9,
+                    "net": -1
+                  },
+                  "gold_neutral": {
+                    "rescue": 16,
+                    "harm": 10,
+                    "net": 6
+                  },
+                  "gold_positive": {
+                    "rescue": 7,
+                    "harm": 4,
+                    "net": 3
+                  }
+                },
+                {
+                  "seed": 42,
+                  "n_sent": 120,
+                  "all": {
+                    "rescue": 44,
+                    "harm": 21,
+                    "net": 23
+                  },
+                  "ecommerce": {
+                    "rescue": 3,
+                    "harm": 2,
+                    "net": 1
+                  },
+                  "education": {
+                    "rescue": 2,
+                    "harm": 0,
+                    "net": 2
+                  },
+                  "social": {
+                    "rescue": 39,
+                    "harm": 19,
+                    "net": 20
+                  },
+                  "gold_negative": {
+                    "rescue": 13,
+                    "harm": 5,
+                    "net": 8
+                  },
+                  "gold_neutral": {
+                    "rescue": 23,
+                    "harm": 13,
+                    "net": 10
+                  },
+                  "gold_positive": {
+                    "rescue": 8,
+                    "harm": 3,
+                    "net": 5
+                  }
+                },
+                {
+                  "seed": 2027,
+                  "n_sent": 120,
+                  "all": {
+                    "rescue": 34,
+                    "harm": 18,
+                    "net": 16
+                  },
+                  "ecommerce": {
+                    "rescue": 2,
+                    "harm": 2,
+                    "net": 0
+                  },
+                  "education": {
+                    "rescue": 3,
+                    "harm": 1,
+                    "net": 2
+                  },
+                  "social": {
+                    "rescue": 29,
+                    "harm": 15,
+                    "net": 14
+                  },
+                  "gold_negative": {
+                    "rescue": 12,
+                    "harm": 6,
+                    "net": 6
+                  },
+                  "gold_neutral": {
+                    "rescue": 14,
+                    "harm": 11,
+                    "net": 3
+                  },
+                  "gold_positive": {
+                    "rescue": 8,
+                    "harm": 1,
+                    "net": 7
+                  }
+                }
+              ]
+            },
+            "conf_len_mix": {
+              "per_seed": [
+                {
+                  "seed": 13,
+                  "n_sent": 120,
+                  "all": {
+                    "rescue": 32,
+                    "harm": 21,
+                    "net": 11
+                  },
+                  "ecommerce": {
+                    "rescue": 1,
+                    "harm": 0,
+                    "net": 1
+                  },
+                  "education": {
+                    "rescue": 6,
+                    "harm": 2,
+                    "net": 4
+                  },
+                  "social": {
+                    "rescue": 25,
+                    "harm": 19,
+                    "net": 6
+                  },
+                  "gold_negative": {
+                    "rescue": 8,
+                    "harm": 7,
+                    "net": 1
+                  },
+                  "gold_neutral": {
+                    "rescue": 16,
+                    "harm": 10,
+                    "net": 6
+                  },
+                  "gold_positive": {
+                    "rescue": 8,
+                    "harm": 4,
+                    "net": 4
+                  }
+                },
+                {
+                  "seed": 42,
+                  "n_sent": 120,
+                  "all": {
+                    "rescue": 34,
+                    "harm": 19,
+                    "net": 15
+                  },
+                  "ecommerce": {
+                    "rescue": 2,
+                    "harm": 1,
+                    "net": 1
+                  },
+                  "education": {
+                    "rescue": 2,
+                    "harm": 1,
+                    "net": 1
+                  },
+                  "social": {
+                    "rescue": 30,
+                    "harm": 17,
+                    "net": 13
+                  },
+                  "gold_negative": {
+                    "rescue": 12,
+                    "harm": 6,
+                    "net": 6
+                  },
+                  "gold_neutral": {
+                    "rescue": 15,
+                    "harm": 10,
+                    "net": 5
+                  },
+                  "gold_positive": {
+                    "rescue": 7,
+                    "harm": 3,
+                    "net": 4
+                  }
+                },
+                {
+                  "seed": 2027,
+                  "n_sent": 120,
+                  "all": {
+                    "rescue": 36,
+                    "harm": 13,
+                    "net": 23
+                  },
+                  "ecommerce": {
+                    "rescue": 2,
+                    "harm": 1,
+                    "net": 1
+                  },
+                  "education": {
+                    "rescue": 4,
+                    "harm": 0,
+                    "net": 4
+                  },
+                  "social": {
+                    "rescue": 30,
+                    "harm": 12,
+                    "net": 18
+                  },
+                  "gold_negative": {
+                    "rescue": 12,
+                    "harm": 3,
+                    "net": 9
+                  },
+                  "gold_neutral": {
+                    "rescue": 15,
+                    "harm": 9,
+                    "net": 6
+                  },
+                  "gold_positive": {
+                    "rescue": 9,
+                    "harm": 1,
+                    "net": 8
+                  }
+                }
+              ]
+            }
+          },
+          "0.2": {
+            "rconf": {
+              "per_seed": [
+                {
+                  "seed": 13,
+                  "n_sent": 240,
+                  "all": {
+                    "rescue": 59,
+                    "harm": 46,
+                    "net": 13
+                  },
+                  "ecommerce": {
+                    "rescue": 4,
+                    "harm": 2,
+                    "net": 2
+                  },
+                  "education": {
+                    "rescue": 9,
+                    "harm": 5,
+                    "net": 4
+                  },
+                  "social": {
+                    "rescue": 46,
+                    "harm": 39,
+                    "net": 7
+                  },
+                  "gold_negative": {
+                    "rescue": 20,
+                    "harm": 17,
+                    "net": 3
+                  },
+                  "gold_neutral": {
+                    "rescue": 26,
+                    "harm": 23,
+                    "net": 3
+                  },
+                  "gold_positive": {
+                    "rescue": 13,
+                    "harm": 6,
+                    "net": 7
+                  }
+                },
+                {
+                  "seed": 42,
+                  "n_sent": 240,
+                  "all": {
+                    "rescue": 62,
+                    "harm": 44,
+                    "net": 18
+                  },
+                  "ecommerce": {
+                    "rescue": 5,
+                    "harm": 4,
+                    "net": 1
+                  },
+                  "education": {
+                    "rescue": 5,
+                    "harm": 3,
+                    "net": 2
+                  },
+                  "social": {
+                    "rescue": 52,
+                    "harm": 37,
+                    "net": 15
+                  },
+                  "gold_negative": {
+                    "rescue": 18,
+                    "harm": 12,
+                    "net": 6
+                  },
+                  "gold_neutral": {
+                    "rescue": 33,
+                    "harm": 25,
+                    "net": 8
+                  },
+                  "gold_positive": {
+                    "rescue": 11,
+                    "harm": 7,
+                    "net": 4
+                  }
+                },
+                {
+                  "seed": 2027,
+                  "n_sent": 240,
+                  "all": {
+                    "rescue": 61,
+                    "harm": 35,
+                    "net": 26
+                  },
+                  "ecommerce": {
+                    "rescue": 3,
+                    "harm": 2,
+                    "net": 1
+                  },
+                  "education": {
+                    "rescue": 8,
+                    "harm": 5,
+                    "net": 3
+                  },
+                  "social": {
+                    "rescue": 50,
+                    "harm": 28,
+                    "net": 22
+                  },
+                  "gold_negative": {
+                    "rescue": 15,
+                    "harm": 12,
+                    "net": 3
+                  },
+                  "gold_neutral": {
+                    "rescue": 30,
+                    "harm": 20,
+                    "net": 10
+                  },
+                  "gold_positive": {
+                    "rescue": 16,
+                    "harm": 3,
+                    "net": 13
+                  }
+                }
+              ]
+            },
+            "conf_len": {
+              "per_seed": [
+                {
+                  "seed": 13,
+                  "n_sent": 240,
+                  "all": {
+                    "rescue": 58,
+                    "harm": 48,
+                    "net": 10
+                  },
+                  "ecommerce": {
+                    "rescue": 4,
+                    "harm": 2,
+                    "net": 2
+                  },
+                  "education": {
+                    "rescue": 9,
+                    "harm": 5,
+                    "net": 4
+                  },
+                  "social": {
+                    "rescue": 45,
+                    "harm": 41,
+                    "net": 4
+                  },
+                  "gold_negative": {
+                    "rescue": 19,
+                    "harm": 16,
+                    "net": 3
+                  },
+                  "gold_neutral": {
+                    "rescue": 26,
+                    "harm": 26,
+                    "net": 0
+                  },
+                  "gold_positive": {
+                    "rescue": 13,
+                    "harm": 6,
+                    "net": 7
+                  }
+                },
+                {
+                  "seed": 42,
+                  "n_sent": 240,
+                  "all": {
+                    "rescue": 57,
+                    "harm": 44,
+                    "net": 13
+                  },
+                  "ecommerce": {
+                    "rescue": 4,
+                    "harm": 4,
+                    "net": 0
+                  },
+                  "education": {
+                    "rescue": 4,
+                    "harm": 3,
+                    "net": 1
+                  },
+                  "social": {
+                    "rescue": 49,
+                    "harm": 37,
+                    "net": 12
+                  },
+                  "gold_negative": {
+                    "rescue": 18,
+                    "harm": 14,
+                    "net": 4
+                  },
+                  "gold_neutral": {
+                    "rescue": 30,
+                    "harm": 24,
+                    "net": 6
+                  },
+                  "gold_positive": {
+                    "rescue": 9,
+                    "harm": 6,
+                    "net": 3
+                  }
+                },
+                {
+                  "seed": 2027,
+                  "n_sent": 240,
+                  "all": {
+                    "rescue": 59,
+                    "harm": 36,
+                    "net": 23
+                  },
+                  "ecommerce": {
+                    "rescue": 3,
+                    "harm": 2,
+                    "net": 1
+                  },
+                  "education": {
+                    "rescue": 8,
+                    "harm": 5,
+                    "net": 3
+                  },
+                  "social": {
+                    "rescue": 48,
+                    "harm": 29,
+                    "net": 19
+                  },
+                  "gold_negative": {
+                    "rescue": 15,
+                    "harm": 12,
+                    "net": 3
+                  },
+                  "gold_neutral": {
+                    "rescue": 28,
+                    "harm": 20,
+                    "net": 8
+                  },
+                  "gold_positive": {
+                    "rescue": 16,
+                    "harm": 4,
+                    "net": 12
+                  }
+                }
+              ]
+            },
+            "conf_len_mix": {
+              "per_seed": [
+                {
+                  "seed": 13,
+                  "n_sent": 240,
+                  "all": {
+                    "rescue": 58,
+                    "harm": 48,
+                    "net": 10
+                  },
+                  "ecommerce": {
+                    "rescue": 4,
+                    "harm": 2,
+                    "net": 2
+                  },
+                  "education": {
+                    "rescue": 9,
+                    "harm": 6,
+                    "net": 3
+                  },
+                  "social": {
+                    "rescue": 45,
+                    "harm": 40,
+                    "net": 5
+                  },
+                  "gold_negative": {
+                    "rescue": 20,
+                    "harm": 16,
+                    "net": 4
+                  },
+                  "gold_neutral": {
+                    "rescue": 25,
+                    "harm": 25,
+                    "net": 0
+                  },
+                  "gold_positive": {
+                    "rescue": 13,
+                    "harm": 7,
+                    "net": 6
+                  }
+                },
+                {
+                  "seed": 42,
+                  "n_sent": 240,
+                  "all": {
+                    "rescue": 58,
+                    "harm": 39,
+                    "net": 19
+                  },
+                  "ecommerce": {
+                    "rescue": 5,
+                    "harm": 3,
+                    "net": 2
+                  },
+                  "education": {
+                    "rescue": 5,
+                    "harm": 2,
+                    "net": 3
+                  },
+                  "social": {
+                    "rescue": 48,
+                    "harm": 34,
+                    "net": 14
+                  },
+                  "gold_negative": {
+                    "rescue": 17,
+                    "harm": 10,
+                    "net": 7
+                  },
+                  "gold_neutral": {
+                    "rescue": 30,
+                    "harm": 23,
+                    "net": 7
+                  },
+                  "gold_positive": {
+                    "rescue": 11,
+                    "harm": 6,
+                    "net": 5
+                  }
+                },
+                {
+                  "seed": 2027,
+                  "n_sent": 240,
+                  "all": {
+                    "rescue": 59,
+                    "harm": 35,
+                    "net": 24
+                  },
+                  "ecommerce": {
+                    "rescue": 3,
+                    "harm": 2,
+                    "net": 1
+                  },
+                  "education": {
+                    "rescue": 9,
+                    "harm": 4,
+                    "net": 5
+                  },
+                  "social": {
+                    "rescue": 47,
+                    "harm": 29,
+                    "net": 18
+                  },
+                  "gold_negative": {
+                    "rescue": 15,
+                    "harm": 12,
+                    "net": 3
+                  },
+                  "gold_neutral": {
+                    "rescue": 29,
+                    "harm": 19,
+                    "net": 10
+                  },
+                  "gold_positive": {
+                    "rescue": 15,
+                    "harm": 4,
+                    "net": 11
+                  }
+                }
+              ]
+            }
+          },
+          "0.3": {
+            "rconf": {
+              "per_seed": [
+                {
+                  "seed": 13,
+                  "n_sent": 360,
+                  "all": {
+                    "rescue": 69,
+                    "harm": 62,
+                    "net": 7
+                  },
+                  "ecommerce": {
+                    "rescue": 5,
+                    "harm": 2,
+                    "net": 3
+                  },
+                  "education": {
+                    "rescue": 11,
+                    "harm": 10,
+                    "net": 1
+                  },
+                  "social": {
+                    "rescue": 53,
+                    "harm": 50,
+                    "net": 3
+                  },
+                  "gold_negative": {
+                    "rescue": 25,
+                    "harm": 22,
+                    "net": 3
+                  },
+                  "gold_neutral": {
+                    "rescue": 29,
+                    "harm": 32,
+                    "net": -3
+                  },
+                  "gold_positive": {
+                    "rescue": 15,
+                    "harm": 8,
+                    "net": 7
+                  }
+                },
+                {
+                  "seed": 42,
+                  "n_sent": 360,
+                  "all": {
+                    "rescue": 72,
+                    "harm": 56,
+                    "net": 16
+                  },
+                  "ecommerce": {
+                    "rescue": 5,
+                    "harm": 5,
+                    "net": 0
+                  },
+                  "education": {
+                    "rescue": 6,
+                    "harm": 6,
+                    "net": 0
+                  },
+                  "social": {
+                    "rescue": 61,
+                    "harm": 45,
+                    "net": 16
+                  },
+                  "gold_negative": {
+                    "rescue": 19,
+                    "harm": 17,
+                    "net": 2
+                  },
+                  "gold_neutral": {
+                    "rescue": 41,
+                    "harm": 31,
+                    "net": 10
+                  },
+                  "gold_positive": {
+                    "rescue": 12,
+                    "harm": 8,
+                    "net": 4
+                  }
+                },
+                {
+                  "seed": 2027,
+                  "n_sent": 360,
+                  "all": {
+                    "rescue": 76,
+                    "harm": 56,
+                    "net": 20
+                  },
+                  "ecommerce": {
+                    "rescue": 3,
+                    "harm": 3,
+                    "net": 0
+                  },
+                  "education": {
+                    "rescue": 11,
+                    "harm": 8,
+                    "net": 3
+                  },
+                  "social": {
+                    "rescue": 62,
+                    "harm": 45,
+                    "net": 17
+                  },
+                  "gold_negative": {
+                    "rescue": 16,
+                    "harm": 19,
+                    "net": -3
+                  },
+                  "gold_neutral": {
+                    "rescue": 39,
+                    "harm": 29,
+                    "net": 10
+                  },
+                  "gold_positive": {
+                    "rescue": 21,
+                    "harm": 8,
+                    "net": 13
+                  }
+                }
+              ]
+            },
+            "conf_len": {
+              "per_seed": [
+                {
+                  "seed": 13,
+                  "n_sent": 360,
+                  "all": {
+                    "rescue": 69,
+                    "harm": 62,
+                    "net": 7
+                  },
+                  "ecommerce": {
+                    "rescue": 5,
+                    "harm": 2,
+                    "net": 3
+                  },
+                  "education": {
+                    "rescue": 11,
+                    "harm": 10,
+                    "net": 1
+                  },
+                  "social": {
+                    "rescue": 53,
+                    "harm": 50,
+                    "net": 3
+                  },
+                  "gold_negative": {
+                    "rescue": 25,
+                    "harm": 22,
+                    "net": 3
+                  },
+                  "gold_neutral": {
+                    "rescue": 29,
+                    "harm": 32,
+                    "net": -3
+                  },
+                  "gold_positive": {
+                    "rescue": 15,
+                    "harm": 8,
+                    "net": 7
+                  }
+                },
+                {
+                  "seed": 42,
+                  "n_sent": 360,
+                  "all": {
+                    "rescue": 72,
+                    "harm": 56,
+                    "net": 16
+                  },
+                  "ecommerce": {
+                    "rescue": 5,
+                    "harm": 5,
+                    "net": 0
+                  },
+                  "education": {
+                    "rescue": 6,
+                    "harm": 6,
+                    "net": 0
+                  },
+                  "social": {
+                    "rescue": 61,
+                    "harm": 45,
+                    "net": 16
+                  },
+                  "gold_negative": {
+                    "rescue": 19,
+                    "harm": 17,
+                    "net": 2
+                  },
+                  "gold_neutral": {
+                    "rescue": 41,
+                    "harm": 31,
+                    "net": 10
+                  },
+                  "gold_positive": {
+                    "rescue": 12,
+                    "harm": 8,
+                    "net": 4
+                  }
+                },
+                {
+                  "seed": 2027,
+                  "n_sent": 360,
+                  "all": {
+                    "rescue": 76,
+                    "harm": 56,
+                    "net": 20
+                  },
+                  "ecommerce": {
+                    "rescue": 3,
+                    "harm": 3,
+                    "net": 0
+                  },
+                  "education": {
+                    "rescue": 11,
+                    "harm": 8,
+                    "net": 3
+                  },
+                  "social": {
+                    "rescue": 62,
+                    "harm": 45,
+                    "net": 17
+                  },
+                  "gold_negative": {
+                    "rescue": 16,
+                    "harm": 20,
+                    "net": -4
+                  },
+                  "gold_neutral": {
+                    "rescue": 39,
+                    "harm": 28,
+                    "net": 11
+                  },
+                  "gold_positive": {
+                    "rescue": 21,
+                    "harm": 8,
+                    "net": 13
+                  }
+                }
+              ]
+            },
+            "conf_len_mix": {
+              "per_seed": [
+                {
+                  "seed": 13,
+                  "n_sent": 360,
+                  "all": {
+                    "rescue": 67,
+                    "harm": 62,
+                    "net": 5
+                  },
+                  "ecommerce": {
+                    "rescue": 4,
+                    "harm": 2,
+                    "net": 2
+                  },
+                  "education": {
+                    "rescue": 11,
+                    "harm": 9,
+                    "net": 2
+                  },
+                  "social": {
+                    "rescue": 52,
+                    "harm": 51,
+                    "net": 1
+                  },
+                  "gold_negative": {
+                    "rescue": 24,
+                    "harm": 21,
+                    "net": 3
+                  },
+                  "gold_neutral": {
+                    "rescue": 28,
+                    "harm": 33,
+                    "net": -5
+                  },
+                  "gold_positive": {
+                    "rescue": 15,
+                    "harm": 8,
+                    "net": 7
+                  }
+                },
+                {
+                  "seed": 42,
+                  "n_sent": 360,
+                  "all": {
+                    "rescue": 72,
+                    "harm": 59,
+                    "net": 13
+                  },
+                  "ecommerce": {
+                    "rescue": 5,
+                    "harm": 5,
+                    "net": 0
+                  },
+                  "education": {
+                    "rescue": 6,
+                    "harm": 6,
+                    "net": 0
+                  },
+                  "social": {
+                    "rescue": 61,
+                    "harm": 48,
+                    "net": 13
+                  },
+                  "gold_negative": {
+                    "rescue": 19,
+                    "harm": 17,
+                    "net": 2
+                  },
+                  "gold_neutral": {
+                    "rescue": 41,
+                    "harm": 34,
+                    "net": 7
+                  },
+                  "gold_positive": {
+                    "rescue": 12,
+                    "harm": 8,
+                    "net": 4
+                  }
+                },
+                {
+                  "seed": 2027,
+                  "n_sent": 360,
+                  "all": {
+                    "rescue": 77,
+                    "harm": 56,
+                    "net": 21
+                  },
+                  "ecommerce": {
+                    "rescue": 3,
+                    "harm": 3,
+                    "net": 0
+                  },
+                  "education": {
+                    "rescue": 11,
+                    "harm": 8,
+                    "net": 3
+                  },
+                  "social": {
+                    "rescue": 63,
+                    "harm": 45,
+                    "net": 18
+                  },
+                  "gold_negative": {
+                    "rescue": 16,
+                    "harm": 18,
+                    "net": -2
+                  },
+                  "gold_neutral": {
+                    "rescue": 40,
+                    "harm": 30,
+                    "net": 10
+                  },
+                  "gold_positive": {
+                    "rescue": 21,
+                    "harm": 8,
+                    "net": 13
+                  }
+                }
+              ]
+            }
+          }
+        }
+      }
+    }
+  },
+  "meta": {
+    "mixlid_version": "0.1.0",
+    "git_commit": "0a798e978c9ea10e5cffe814034a081f43fca18f",
+    "input_sha256": "cba52af91718c17809f0050d09ad4782e45f17ccefd5c4d782b1e4c0b5254a2e",
+    "seed": 2027,
+    "created_at": "2026-12-23T18:02:28+00:00",
+    "charngram_sha256": "a6c0ae0c7d5dbc0041784c6611e2d0bad0f49894dbef8a36253198bb73137c38"
+  }
+}

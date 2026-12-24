@@ -1,0 +1,23 @@
+{
+  "n": 200,
+  "batch_size": 20,
+  "model": "qwen3.6-27b",
+  "agreement": 0.955,
+  "batch": {
+    "macro_f1": 0.6853353370845419,
+    "fallback_rate": 0.1
+  },
+  "single": {
+    "macro_f1": 0.6833232369125145
+  },
+  "tolerance": 0.03,
+  "decision": "batch",
+  "meta": {
+    "mixlid_version": "0.1.0",
+    "git_commit": "2981878abdc7ec62aab3199da3811d5397158382",
+    "input_sha256": "68d8d4c2d8192e06ee7f69e5f5930579ab6fc4411c71aab9febc5fc9abacf0ef",
+    "seed": 2027,
+    "created_at": "2026-12-18T14:07:09+00:00",
+    "charngram_sha256": "2f9fc03e6ed3a87c6ef766902651a5b2c107184c480de1c14de8fd385295ad8c"
+  }
+}

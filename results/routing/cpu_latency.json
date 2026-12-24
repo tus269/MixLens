@@ -1,0 +1,23 @@
+{
+  "n": 200,
+  "warmup": 20,
+  "mean_latency_ms": 42.5064104993362,
+  "median_latency_ms": 38.078600002336316,
+  "p95_latency_ms": 91.26129999640398,
+  "model_id": "vinai/phobert-base",
+  "segmenter": "rdrsegmenter",
+  "head": "untrained",
+  "batch_size": 1,
+  "max_len": 256,
+  "split": "dev",
+  "selection": "first 200 rows of dev.jsonl",
+  "measured_at": "2026-12-19T22:40:25+00:00",
+  "env": {
+    "torch": "2.15.0+cpu",
+    "transformers": "4.57.6",
+    "threads": 4,
+    "python": "3.14.4",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "processor": "Intel64 Family 6 Model 140 Stepping 1, GenuineIntel"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "kappa": {
+    "random": 0.48097546082509635,
+    "high": 0.5165745856353592
+  },
+  "n": {
+    "random": 200,
+    "high": 100
+  },
+  "difference": -0.03559912481026284,
+  "ci95": [
+    -0.2118012907506181,
+    0.13439520374280697
+  ],
+  "n_boot": 1000,
+  "seed": 2027,
+  "decision": "refuted",
+  "meta": {
+    "mixlid_version": "0.1.0",
+    "git_commit": "ba05d8746b73e3121681f7f128a0db1a4dbe3865",
+    "input_sha256": "ce7afed673314221e9b609bf34cf78d01e3ff616014b5e871e47cb3ff1cac425",
+    "seed": 2027,
+    "created_at": "2026-12-20T11:11:51+00:00",
+    "charngram_sha256": null
+  }
+}

@@ -1,0 +1,52 @@
+# Data with third-party / non-commercial licences: never commit
+data/raw/
+data/interim/
+# The LID gold set holds text from sources that may not be redistributed; only *_labels.jsonl is committed
+annotation/lid_gold.jsonl
+# Processed splits may contain text from research-only datasets; track only the manifest
+data/processed/*.jsonl
+
+# Model artefacts
+models/
+*.onnx
+*.bin
+*.safetensors
+*.joblib
+
+# Large prediction dumps
+results/preds/
+
+# Secrets
+.env
+*.key
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+*.egg-info/
+build/
+dist/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Other local tools, not part of this repo
+antigravity/
+.coverage
+
+# Per-sample test results with gold labels (research-only sources): never commit
+results/routing/per_sample_test.jsonl
+results/stats/inputs/
+
+# Exploratory (g): recomputed files with test gold labels, like per_sample_test.jsonl and the main stats inputs
+results/exploratory/**/per_sample_test.jsonl
+results/exploratory/**/stats_inputs/
+
+# VnCoreNLP (jar + segmentation model) downloaded to measure CPU latency (D5); models are not committed
+/vncorenlp/

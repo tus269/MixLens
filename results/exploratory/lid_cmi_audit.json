@@ -1,0 +1,71 @@
+{
+  "status": "exploratory",
+  "all": {
+    "n": 500,
+    "spearman": 0.7826183748389207,
+    "mae": 3.7046622143525925,
+    "bias": 1.934140501701098,
+    "agree_gt20": 0.926,
+    "n_gold_gt20": 82,
+    "n_pred_gt20": 99,
+    "precision_gt20": 0.7272727272727273,
+    "recall_gt20": 0.8780487804878049
+  },
+  "by_source": {
+    "vietmix": {
+      "n": 125,
+      "spearman": 0.8574529826443147,
+      "mae": 3.729641119865961,
+      "bias": 1.4102641330017018,
+      "agree_gt20": 0.864,
+      "n_gold_gt20": 27,
+      "n_pred_gt20": 30,
+      "precision_gt20": 0.6666666666666666,
+      "recall_gt20": 0.7407407407407407
+    },
+    "vihsd": {
+      "n": 125,
+      "spearman": 0.779557048767437,
+      "mae": 4.200565243374505,
+      "bias": 0.8731443831739969,
+      "agree_gt20": 0.952,
+      "n_gold_gt20": 26,
+      "n_pred_gt20": 26,
+      "precision_gt20": 0.8846153846153846,
+      "recall_gt20": 0.8846153846153846
+    },
+    "visfd": {
+      "n": 125,
+      "spearman": 0.6788844070050432,
+      "mae": 5.0252086337736195,
+      "bias": 4.41628109249767,
+      "agree_gt20": 0.912,
+      "n_gold_gt20": 6,
+      "n_pred_gt20": 17,
+      "precision_gt20": 0.35294117647058826,
+      "recall_gt20": 1.0
+    },
+    "vsfc": {
+      "n": 125,
+      "spearman": 0.8512716182124701,
+      "mae": 1.8632338603962864,
+      "bias": 1.036872398131025,
+      "agree_gt20": 0.976,
+      "n_gold_gt20": 23,
+      "n_pred_gt20": 26,
+      "precision_gt20": 0.8846153846153846,
+      "recall_gt20": 1.0
+    }
+  },
+  "n_unseen": 213,
+  "n_tokens_unseen": 5426,
+  "macro_f1_unseen": 0.7389413472023255,
+  "meta": {
+    "mixlid_version": "0.1.0",
+    "git_commit": "0452052a481cc72999da4de2ef9c7d3627daecfa",
+    "input_sha256": "d79f6263fc876c0918885d91094a09c6c74dd70ba7c8d0fee5fc534fbe680a2d",
+    "seed": 2027,
+    "created_at": "2026-12-22T17:01:20+00:00",
+    "charngram_sha256": "2f9fc03e6ed3a87c6ef766902651a5b2c107184c480de1c14de8fd385295ad8c"
+  }
+}

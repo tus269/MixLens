@@ -1,0 +1,18 @@
+{
+  "status": "exploratory",
+  "split": "dev",
+  "min_cmi": 20.0,
+  "n_high": 450,
+  "conditions": [
+    "N0",
+    "N1",
+    "N3"
+  ],
+  "normalizers": [
+    "N1=mixlens.routing.normalizers:n1"
+  ],
+  "map": "configs\\h4_en_vi.tsv",
+  "n3_en_tokens": 1164,
+  "n3_replaced": 741,
+  "n3_coverage": 0.6365979381443299
+}

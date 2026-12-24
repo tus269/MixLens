@@ -1,0 +1,2 @@
+
+Chế độ theo lô: tin nhắn của người dùng chứa nhiều bình luận, mỗi bình luận một dòng, bắt đầu bằng số thứ tự và dấu chấm. Gán nhãn từng bình luận một cách độc lập, theo đúng các quy tắc trên. Chỉ trả về một mảng JSON, mỗi phần tử có dạng {"i": <số thứ tự>, "label": "positive|negative|neutral"}, đủ số phần tử và đúng thứ tự, không thêm chữ nào khác.
