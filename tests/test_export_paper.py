@@ -168,6 +168,7 @@ def test_hypotheses_table_states_claim_and_evidence(tmp_path):
     assert xp.main(["--results", str(r), "--out-dir", str(out)]) == 0
     t = (out / "tab_hypotheses.tex").read_text(encoding="utf-8")
     row = next(x for x in t.splitlines() if x.startswith("\\textbf{H2}"))
+    assert "30\\% of calls" in t   # H3: the registered cap on calls
     assert "\\HTwoMaxUpper" in row and "not supported" in row and "refuted" not in t and "\\TBD{not run}" in t
 
 
@@ -464,11 +465,12 @@ def test_subgroup_and_seed_exports(tmp_path):
                                     for m in ("phobert", "xlmr") for b in (0.3, 0.5)],
         "new_llm_minus_small": {m: e(0.016, -0.003, 0.033) for m in ("phobert", "xlmr")}})
     at = lambda f, rate=0.1: {"apgr": 0.2, "cpt": {"0.5": 1.0, "0.8": None}, "at_budget": [{"budget": b, "f1": f, "rate": rate} for b in (0.1, 0.2, 0.3, 0.5)]}
-    _w(r / "routing/test_results.json", {"n": 1200, "rconf": {"phobert": "B3a"}, "seed_mean": {"phobert": {"B6": at(0.8, 0.011), "R-full": at(0.8)}},
+    _w(r / "routing/test_results.json", {"n": 1200, "rconf": {"phobert": "B3a"}, "seed_mean": {"phobert": {"B6": at(0.8, 0.011), "B3a": at(0.8, 0.0933), "R-full": at(0.8)}},
        "results": {"phobert_13": {"B3a": at(0.80), "R-full": at(0.79)}, "phobert_42": {"B3a": at(0.80), "R-full": at(0.8047)}}})
     assert xp.main(["--results", str(r), "--out-dir", str(out)]) == 0
     m = _macros((out / "numbers.tex").read_text(encoding="utf-8"))
     assert m["SeedDeltaMin"] == "$-$0.010" and m["SeedDeltaMax"] == "0.005" and m["TextRouterRateTen"] == "1\\%"
+    assert m["RateDiffMax"] == "0.7"
     assert m["GapChangePhobert"] == "0.002" and m["GapChangeCiXlmr"] == "[$-$0.067, 0.065]" and m["GapReweightXlmr"] == "$-$0.031"
     assert m["NewLlmGapXlmr"] == "0.016" and m["NewLlmGapCiXlmr"] == "[$-$0.003, 0.033]"
     assert m["SocialRuleFonePhobert"] == "0.838" and m["SocialRuleHalfCiPhobert"] == "[0.002, 0.018]" and m["SocialRuleRate"] == "49\\%"
@@ -486,7 +488,7 @@ def test_matched_and_cmi_audit_exports(tmp_path):
     f = {"rconf": 0.834, "conf": 0.831, "conf_len": 0.83, "conf_len_mix": 0.829, "oracle": 0.895}
     sw = {k: {"n": 10, "beneficial": 0.088, "harmful": 0.098, "net": -0.01} for k in ("all", "social", "education", "ecommerce", "cmi_le20", "cmi_gt20", "gold_negative", "gold_neutral", "gold_positive")}
     _w(r / "exploratory/matched_routers_dev.json", {"f1": {m: {**{str(b): f for b in bs}, "small": 0.8} for m in ms},
-       "mixing_given_length": t(-0.0017, -0.0044, 0.001), "length_given_conf": t(0.0025, -0.0018, 0.007), "rconf_minus_small": t(0.0312, 0.0184, 0.0441),
+       "mixing_given_length": t(-0.0017, -0.0044, 0.0014999), "length_given_conf": t(0.0025, -0.0018, 0.007), "rconf_minus_small": t(0.0312, 0.0184, 0.0441),
        "cost_ratio": [{"ratio": 0.997}, {"ratio": 1.001}], "switches": {m: sw for m in ms}})
     _w(r / "exploratory/matched_routers_test.json", {"f1": {m: {str(b): {k: v for k, v in f.items() if k != "oracle"} for b in bs} for m in ms},
        "mixing_given_length": t(0.0025, -0.0011, 0.0063), "mixing_given_length_exact": t(0.0016, -0.0015, 0.0059),
@@ -495,7 +497,7 @@ def test_matched_and_cmi_audit_exports(tmp_path):
        "n_unseen": 213, "macro_f1_unseen": 0.7389})
     assert xp.main(["--results", str(r), "--out-dir", str(out)]) == 0
     m = _macros((out / "numbers.tex").read_text(encoding="utf-8"))
-    assert m["MixGivenLenMax"] == "$-$0.002" and m["MixGivenLenUpper"] == "0.001" and m["LenGivenConfMax"] == "0.003"
+    assert m["MixGivenLenMax"] == "$-$0.002" and m["MixGivenLenUpper"] == "0.0015" and m["LenGivenConfMax"] == "0.003"
     assert m["OracleBudgetPhobert"] == "0.895" and m["BenefitPhobert"] == "8.8\\%" and m["HarmXlmr"] == "9.8\\%"
     assert m["GainTwentyPhobert"] == "0.031" and m["GainTwentyCiPhobert"] == "[0.018, 0.044]"
     assert m["CmiRho"] == "0.783" and m["CmiMae"] == "3.7" and m["CmiPrecHigh"] == "73\\%" and m["LidFoneUnseen"] == "0.739" and m["LidNUnseen"] == "213"
@@ -705,4 +707,4 @@ def test_within_short_puts_models_side_by_side(tmp_path):
     assert xp.main(["--results", str(r), "--out-dir", str(out)]) == 0
     t = (out / "tab_within_short.tex").read_text(encoding="utf-8")
     assert "Social media & $\\le 20$ & 734 & 0.330 & 0.700 & 0.330 & 0.700" in t and "ECE" not in t
-    assert t.count("\\textbf{0.910}") == 2 and t.count("\\textbf{0.050}") == 2
+    assert "0.910" in t and "textbf{0" not in t   # compares domains, not methods: no bold
