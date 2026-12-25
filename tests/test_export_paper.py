@@ -151,11 +151,12 @@ def test_routing_table_shows_models_side_by_side(tmp_path):
     assert xp.main(["--results", str(r), "--out-dir", str(out)]) == 0
     rows = {x.split(" & ")[0]: x for x in (out / "tab_routing.tex").read_text(encoding="utf-8").splitlines() if " & " in x}
     assert not any(c in " ".join(rows) for c in ("(B", "Margin", "Entropy"))           # no internal codes, no extra variants
-    assert rows["Maximum softmax"].count("\\textbf{0.750}") == 4 and "0.690" in rows["Maximum softmax"]   # best in each column
+    assert rows["Maximum softmax$^{\\dagger}$"].count("\\textbf{0.750}") == 4 and "0.690" in rows["Maximum softmax$^{\\dagger}$"]   # best in each column
     # Tied scores make these two rows send almost every comment, so they are not in the routing table (still in the APGR table).
     assert "Oracle" not in rows and "Seed disagreement" not in rows
     short = (out / "tab_routing_short.tex").read_text(encoding="utf-8")
-    assert "50\\%" not in short and short.count("30\\%") == 2 and "Maximum softmax & \\textbf{0.750}" in short
+    assert "50\\%" not in short and short.count("30\\%") == 2 and "Maximum softmax$^{\\dagger}$ & \\textbf{0.750}" in short
+    assert "Scaled softmax$^{\\ddagger}$ & " in short   # R-conf of each small model (test_results.json: rconf)
     assert "Sent by \\Rconf (\\%) & 20.0 & 20.0" in short and "Sent by" not in " ".join(rows)
     assert rows["Small model only"].count("0.600") == 2 and "APGR" not in " ".join(rows.values())
     assert "Oracle & 0.400" in (out / "tab_apgr.tex").read_text(encoding="utf-8")
@@ -688,8 +689,8 @@ def test_compact_tables(tmp_path):
     assert xp.main(["--results", str(r), "--out-dir", str(out)]) == 0
     tab = (out / "tab_main.tex").read_text(encoding="utf-8")
     # The highest upper limit of each column is bold (all rows are equal here); the dev numbers are in the text.
-    assert "PhoBERT & 10\\% & $-$0.004 [$-$0.011, \\textbf{0.002}] & 0.001 [$-$0.001, \\textbf{0.003}] & 0.002 \\\\" in tab
-    assert tab.count("[") == 12
+    assert "\\emph{PhoBERT}} \\\\\n10\\% & $-$0.004 [$-$0.011, \\textbf{0.002}] & 0.001 [$-$0.001, \\textbf{0.003}] & 0.002 [$-$0.002, \\textbf{0.006}] \\\\" in tab
+    assert tab.count("[") == 18
     ex = (out / "tab_exact.tex").read_text(encoding="utf-8")
     assert "PhoBERT & 10\\% & 8.7 & 9.0 & 9.1 & 8.8 & 0.002 [$-$0.002, 0.006]" in ex
     assert "\\textbf{0.070}" in (out / "tab_gap_short.tex").read_text(encoding="utf-8")   # the confidence interval excludes 0
